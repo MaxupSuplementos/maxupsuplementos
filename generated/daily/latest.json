@@ -1,42 +1,42 @@
 {
-  "fecha": "2026-11-27",
-  "generado": "2026-11-27T22:18:15.441Z",
+  "fecha": "2026-11-28",
+  "generado": "2026-11-28T19:55:48.725Z",
   "cantidad": 5,
   "items": [
     {
       "orden": 1,
       "tipo": "suplemento",
-      "titulo": "Barra Proteica 50Gr - Negro con Banana",
+      "titulo": "Universal Simple",
       "file": "generated/daily/current/01.jpg",
-      "caption": "Barra Proteica 50Gr - Negro con Banana\n\nMAXUP Suplementos\n🛒 Mirá precios, stock y productos:\nhttps://maxupsuplementos.com.ar/"
+      "caption": "Universal Simple\n\nMAXUP Suplementos\n🛒 Mirá precios, stock y productos:\nhttps://maxupsuplementos.com.ar/"
     },
     {
       "orden": 2,
       "tipo": "suplemento",
-      "titulo": "Colageno Sport X 330 Grs - Naranja",
+      "titulo": "Tobilleras 1kg - par",
       "file": "generated/daily/current/02.jpg",
-      "caption": "Colageno Sport X 330 Grs - Naranja\n\nMAXUP Suplementos\n🛒 Mirá precios, stock y productos:\nhttps://maxupsuplementos.com.ar/"
+      "caption": "Tobilleras 1kg - par\n\nMAXUP Suplementos\n🛒 Mirá precios, stock y productos:\nhttps://maxupsuplementos.com.ar/"
     },
     {
       "orden": 3,
       "tipo": "suplemento",
-      "titulo": "Bidon 1,5L Maxup",
+      "titulo": "Astaxantina 30cap",
       "file": "generated/daily/current/03.jpg",
-      "caption": "Bidon 1,5L Maxup\n\nMAXUP Suplementos\n🛒 Mirá precios, stock y productos:\nhttps://maxupsuplementos.com.ar/"
+      "caption": "Astaxantina 30cap\n\nMAXUP Suplementos\n🛒 Mirá precios, stock y productos:\nhttps://maxupsuplementos.com.ar/"
     },
     {
       "orden": 4,
       "tipo": "suplemento",
-      "titulo": "Rueda abdominal doble TSP premium",
+      "titulo": "L-Carnitina 1500 x60Caps",
       "file": "generated/daily/current/04.jpg",
-      "caption": "Rueda abdominal doble TSP premium\n\nMAXUP Suplementos\n🛒 Mirá precios, stock y productos:\nhttps://maxupsuplementos.com.ar/"
+      "caption": "L-Carnitina 1500 x60Caps\n\nMAXUP Suplementos\n🛒 Mirá precios, stock y productos:\nhttps://maxupsuplementos.com.ar/"
     },
     {
       "orden": 5,
       "tipo": "indumentaria",
-      "titulo": "Biker Batik",
+      "titulo": "REMERA animal",
       "file": "generated/daily/current/05.jpg",
-      "caption": "Biker Batik\n\nMAXUP Suplementos\n🛒 Mirá precios, stock y productos:\nhttps://maxupsuplementos.com.ar/"
+      "caption": "REMERA animal\n\nMAXUP Suplementos\n🛒 Mirá precios, stock y productos:\nhttps://maxupsuplementos.com.ar/"
     }
   ]
 }
