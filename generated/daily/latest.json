@@ -1,42 +1,42 @@
 {
-  "fecha": "2026-11-28",
-  "generado": "2026-11-28T21:16:56.364Z",
+  "fecha": "2026-11-29",
+  "generado": "2026-11-29T20:26:29.227Z",
   "cantidad": 5,
   "items": [
     {
       "orden": 1,
       "tipo": "suplemento",
-      "titulo": "Universal Simple",
+      "titulo": "Tobillera p/polea con gancho y talon",
       "file": "generated/daily/current/01.jpg",
-      "caption": "Universal Simple\n\nMAXUP Suplementos\n🛒 Mirá precios, stock y productos:\nhttps://maxupsuplementos.com.ar/"
+      "caption": "Tobillera p/polea con gancho y talon\n\nMAXUP Suplementos\n🛒 Mirá precios, stock y productos:\nhttps://maxupsuplementos.com.ar/"
     },
     {
       "orden": 2,
       "tipo": "suplemento",
-      "titulo": "Tobilleras 1kg - par",
+      "titulo": "Citrato De Magnesio 144G",
       "file": "generated/daily/current/02.jpg",
-      "caption": "Tobilleras 1kg - par\n\nMAXUP Suplementos\n🛒 Mirá precios, stock y productos:\nhttps://maxupsuplementos.com.ar/"
+      "caption": "Citrato De Magnesio 144G\n\nMAXUP Suplementos\n🛒 Mirá precios, stock y productos:\nhttps://maxupsuplementos.com.ar/"
     },
     {
       "orden": 3,
       "tipo": "suplemento",
-      "titulo": "Astaxantina 30cap",
+      "titulo": "Cupcakes Proteicos - Chocolate",
       "file": "generated/daily/current/03.jpg",
-      "caption": "Astaxantina 30cap\n\nMAXUP Suplementos\n🛒 Mirá precios, stock y productos:\nhttps://maxupsuplementos.com.ar/"
+      "caption": "Cupcakes Proteicos - Chocolate\n\nMAXUP Suplementos\n🛒 Mirá precios, stock y productos:\nhttps://maxupsuplementos.com.ar/"
     },
     {
       "orden": 4,
       "tipo": "suplemento",
-      "titulo": "L-Carnitina 1500 x60Caps",
+      "titulo": "Ashwagandha con Vit C - 60cap",
       "file": "generated/daily/current/04.jpg",
-      "caption": "L-Carnitina 1500 x60Caps\n\nMAXUP Suplementos\n🛒 Mirá precios, stock y productos:\nhttps://maxupsuplementos.com.ar/"
+      "caption": "Ashwagandha con Vit C - 60cap\n\nMAXUP Suplementos\n🛒 Mirá precios, stock y productos:\nhttps://maxupsuplementos.com.ar/"
     },
     {
       "orden": 5,
       "tipo": "indumentaria",
-      "titulo": "REMERA animal",
+      "titulo": "CLASICA No Pain No Gain",
       "file": "generated/daily/current/05.jpg",
-      "caption": "REMERA animal\n\nMAXUP Suplementos\n🛒 Mirá precios, stock y productos:\nhttps://maxupsuplementos.com.ar/"
+      "caption": "CLASICA No Pain No Gain\n\nMAXUP Suplementos\n🛒 Mirá precios, stock y productos:\nhttps://maxupsuplementos.com.ar/"
     }
   ]
 }
