@@ -1,42 +1,42 @@
 {
-  "fecha": "2026-12-02",
-  "generado": "2026-12-02T11:59:13.620Z",
+  "fecha": "2026-12-03",
+  "generado": "2026-12-03T15:13:17.274Z",
   "cantidad": 5,
   "items": [
     {
       "orden": 1,
       "tipo": "suplemento",
-      "titulo": "Botella Mamushka Exagonal 3 En 1",
+      "titulo": "C4 Simple",
       "file": "generated/daily/current/01.jpg",
-      "caption": "Botella Mamushka Exagonal 3 En 1\n\nMAXUP Suplementos\n🛒 Mirá precios, stock y productos:\nhttps://maxupsuplementos.com.ar/"
+      "caption": "C4 Simple\n\nMAXUP Suplementos\n🛒 Mirá precios, stock y productos:\nhttps://maxupsuplementos.com.ar/"
     },
     {
       "orden": 2,
       "tipo": "suplemento",
-      "titulo": "Collagen Plus Limon X 360 Grs",
+      "titulo": "Collageno Hidrolizado 210Gr - Limón",
       "file": "generated/daily/current/02.jpg",
-      "caption": "Collagen Plus Limon X 360 Grs\n\nMAXUP Suplementos\n🛒 Mirá precios, stock y productos:\nhttps://maxupsuplementos.com.ar/"
+      "caption": "Collageno Hidrolizado 210Gr - Limón\n\nMAXUP Suplementos\n🛒 Mirá precios, stock y productos:\nhttps://maxupsuplementos.com.ar/"
     },
     {
       "orden": 3,
       "tipo": "suplemento",
-      "titulo": "Creatina Creapure X200G",
+      "titulo": "Creatina 300Gr",
       "file": "generated/daily/current/03.jpg",
-      "caption": "Creatina Creapure X200G\n\nMAXUP Suplementos\n🛒 Mirá precios, stock y productos:\nhttps://maxupsuplementos.com.ar/"
+      "caption": "Creatina 300Gr\n\nMAXUP Suplementos\n🛒 Mirá precios, stock y productos:\nhttps://maxupsuplementos.com.ar/"
     },
     {
       "orden": 4,
       "tipo": "suplemento",
-      "titulo": "Tx3 Black Cuts 60Cap",
+      "titulo": "Nad Gold x30caps",
       "file": "generated/daily/current/04.jpg",
-      "caption": "Tx3 Black Cuts 60Cap\n\nMAXUP Suplementos\n🛒 Mirá precios, stock y productos:\nhttps://maxupsuplementos.com.ar/"
+      "caption": "Nad Gold x30caps\n\nMAXUP Suplementos\n🛒 Mirá precios, stock y productos:\nhttps://maxupsuplementos.com.ar/"
     },
     {
       "orden": 5,
       "tipo": "indumentaria",
-      "titulo": "Catsuit ESPALDA V",
+      "titulo": "Top Deportivo",
       "file": "generated/daily/current/05.jpg",
-      "caption": "Catsuit ESPALDA V\n\nMAXUP Suplementos\n🛒 Mirá precios, stock y productos:\nhttps://maxupsuplementos.com.ar/"
+      "caption": "Top Deportivo\n\nMAXUP Suplementos\n🛒 Mirá precios, stock y productos:\nhttps://maxupsuplementos.com.ar/"
     }
   ]
 }
