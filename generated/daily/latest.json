@@ -1,42 +1,42 @@
 {
-  "fecha": "2026-12-03",
-  "generado": "2026-12-03T16:02:51.275Z",
+  "fecha": "2026-12-04",
+  "generado": "2026-12-04T20:42:54.700Z",
   "cantidad": 5,
   "items": [
     {
       "orden": 1,
       "tipo": "suplemento",
-      "titulo": "C4 Simple",
+      "titulo": "Ashwagandha con Vit C - 60cap",
       "file": "generated/daily/current/01.jpg",
-      "caption": "C4 Simple\n\nMAXUP Suplementos\n🛒 Mirá precios, stock y productos:\nhttps://maxupsuplementos.com.ar/"
+      "caption": "Ashwagandha con Vit C - 60cap\n\nMAXUP Suplementos\n🛒 Mirá precios, stock y productos:\nhttps://maxupsuplementos.com.ar/"
     },
     {
       "orden": 2,
       "tipo": "suplemento",
-      "titulo": "Collageno Hidrolizado 210Gr - Limón",
+      "titulo": "Barra Proteica 50Gr - Negro",
       "file": "generated/daily/current/02.jpg",
-      "caption": "Collageno Hidrolizado 210Gr - Limón\n\nMAXUP Suplementos\n🛒 Mirá precios, stock y productos:\nhttps://maxupsuplementos.com.ar/"
+      "caption": "Barra Proteica 50Gr - Negro\n\nMAXUP Suplementos\n🛒 Mirá precios, stock y productos:\nhttps://maxupsuplementos.com.ar/"
     },
     {
       "orden": 3,
       "tipo": "suplemento",
-      "titulo": "Creatina 300Gr",
+      "titulo": "Colageno Hidrolizado 200Gr Pote",
       "file": "generated/daily/current/03.jpg",
-      "caption": "Creatina 300Gr\n\nMAXUP Suplementos\n🛒 Mirá precios, stock y productos:\nhttps://maxupsuplementos.com.ar/"
+      "caption": "Colageno Hidrolizado 200Gr Pote\n\nMAXUP Suplementos\n🛒 Mirá precios, stock y productos:\nhttps://maxupsuplementos.com.ar/"
     },
     {
       "orden": 4,
       "tipo": "suplemento",
-      "titulo": "Nad Gold x30caps",
+      "titulo": "Tope Barra Olimpica",
       "file": "generated/daily/current/04.jpg",
-      "caption": "Nad Gold x30caps\n\nMAXUP Suplementos\n🛒 Mirá precios, stock y productos:\nhttps://maxupsuplementos.com.ar/"
+      "caption": "Tope Barra Olimpica\n\nMAXUP Suplementos\n🛒 Mirá precios, stock y productos:\nhttps://maxupsuplementos.com.ar/"
     },
     {
       "orden": 5,
       "tipo": "indumentaria",
-      "titulo": "Top Deportivo",
+      "titulo": "Remerón Burbuja",
       "file": "generated/daily/current/05.jpg",
-      "caption": "Top Deportivo\n\nMAXUP Suplementos\n🛒 Mirá precios, stock y productos:\nhttps://maxupsuplementos.com.ar/"
+      "caption": "Remerón Burbuja\n\nMAXUP Suplementos\n🛒 Mirá precios, stock y productos:\nhttps://maxupsuplementos.com.ar/"
     }
   ]
 }
