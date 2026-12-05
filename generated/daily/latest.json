@@ -1,42 +1,42 @@
 {
-  "fecha": "2026-12-04",
-  "generado": "2026-12-04T21:37:22.780Z",
+  "fecha": "2026-12-05",
+  "generado": "2026-12-05T20:20:59.156Z",
   "cantidad": 5,
   "items": [
     {
       "orden": 1,
       "tipo": "suplemento",
-      "titulo": "Ashwagandha con Vit C - 60cap",
+      "titulo": "IDN Simple",
       "file": "generated/daily/current/01.jpg",
-      "caption": "Ashwagandha con Vit C - 60cap\n\nMAXUP Suplementos\n🛒 Mirá precios, stock y productos:\nhttps://maxupsuplementos.com.ar/"
+      "caption": "IDN Simple\n\nMAXUP Suplementos\n🛒 Mirá precios, stock y productos:\nhttps://maxupsuplementos.com.ar/"
     },
     {
       "orden": 2,
       "tipo": "suplemento",
-      "titulo": "Barra Proteica 50Gr - Negro",
+      "titulo": "Creatina Creapure X200G",
       "file": "generated/daily/current/02.jpg",
-      "caption": "Barra Proteica 50Gr - Negro\n\nMAXUP Suplementos\n🛒 Mirá precios, stock y productos:\nhttps://maxupsuplementos.com.ar/"
+      "caption": "Creatina Creapure X200G\n\nMAXUP Suplementos\n🛒 Mirá precios, stock y productos:\nhttps://maxupsuplementos.com.ar/"
     },
     {
       "orden": 3,
       "tipo": "suplemento",
-      "titulo": "Colageno Hidrolizado 200Gr Pote",
+      "titulo": "Zma-B 120Cap",
       "file": "generated/daily/current/03.jpg",
-      "caption": "Colageno Hidrolizado 200Gr Pote\n\nMAXUP Suplementos\n🛒 Mirá precios, stock y productos:\nhttps://maxupsuplementos.com.ar/"
+      "caption": "Zma-B 120Cap\n\nMAXUP Suplementos\n🛒 Mirá precios, stock y productos:\nhttps://maxupsuplementos.com.ar/"
     },
     {
       "orden": 4,
       "tipo": "suplemento",
-      "titulo": "Tope Barra Olimpica",
+      "titulo": "Muñequera Elastico par",
       "file": "generated/daily/current/04.jpg",
-      "caption": "Tope Barra Olimpica\n\nMAXUP Suplementos\n🛒 Mirá precios, stock y productos:\nhttps://maxupsuplementos.com.ar/"
+      "caption": "Muñequera Elastico par\n\nMAXUP Suplementos\n🛒 Mirá precios, stock y productos:\nhttps://maxupsuplementos.com.ar/"
     },
     {
       "orden": 5,
       "tipo": "indumentaria",
-      "titulo": "Remerón Burbuja",
+      "titulo": "MUSCULOSA SPORT Electric",
       "file": "generated/daily/current/05.jpg",
-      "caption": "Remerón Burbuja\n\nMAXUP Suplementos\n🛒 Mirá precios, stock y productos:\nhttps://maxupsuplementos.com.ar/"
+      "caption": "MUSCULOSA SPORT Electric\n\nMAXUP Suplementos\n🛒 Mirá precios, stock y productos:\nhttps://maxupsuplementos.com.ar/"
     }
   ]
 }
