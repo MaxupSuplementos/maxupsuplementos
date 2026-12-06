@@ -1,42 +1,42 @@
 {
-  "fecha": "2026-12-05",
-  "generado": "2026-12-05T21:28:13.327Z",
+  "fecha": "2026-12-06",
+  "generado": "2026-12-06T20:23:57.470Z",
   "cantidad": 5,
   "items": [
     {
       "orden": 1,
       "tipo": "suplemento",
-      "titulo": "IDN Simple",
+      "titulo": "Creatina Powder 300G",
       "file": "generated/daily/current/01.jpg",
-      "caption": "IDN Simple\n\nMAXUP Suplementos\n🛒 Mirá precios, stock y productos:\nhttps://maxupsuplementos.com.ar/"
+      "caption": "Creatina Powder 300G\n\nMAXUP Suplementos\n🛒 Mirá precios, stock y productos:\nhttps://maxupsuplementos.com.ar/"
     },
     {
       "orden": 2,
       "tipo": "suplemento",
-      "titulo": "Creatina Creapure X200G",
+      "titulo": "N.O Gold Oxido Nitrico X 195G",
       "file": "generated/daily/current/02.jpg",
-      "caption": "Creatina Creapure X200G\n\nMAXUP Suplementos\n🛒 Mirá precios, stock y productos:\nhttps://maxupsuplementos.com.ar/"
+      "caption": "N.O Gold Oxido Nitrico X 195G\n\nMAXUP Suplementos\n🛒 Mirá precios, stock y productos:\nhttps://maxupsuplementos.com.ar/"
     },
     {
       "orden": 3,
       "tipo": "suplemento",
-      "titulo": "Zma-B 120Cap",
+      "titulo": "Colageno Hidrolizado 200Gr Pote",
       "file": "generated/daily/current/03.jpg",
-      "caption": "Zma-B 120Cap\n\nMAXUP Suplementos\n🛒 Mirá precios, stock y productos:\nhttps://maxupsuplementos.com.ar/"
+      "caption": "Colageno Hidrolizado 200Gr Pote\n\nMAXUP Suplementos\n🛒 Mirá precios, stock y productos:\nhttps://maxupsuplementos.com.ar/"
     },
     {
       "orden": 4,
       "tipo": "suplemento",
-      "titulo": "Muñequera Elastico par",
+      "titulo": "Bioaction Simple",
       "file": "generated/daily/current/04.jpg",
-      "caption": "Muñequera Elastico par\n\nMAXUP Suplementos\n🛒 Mirá precios, stock y productos:\nhttps://maxupsuplementos.com.ar/"
+      "caption": "Bioaction Simple\n\nMAXUP Suplementos\n🛒 Mirá precios, stock y productos:\nhttps://maxupsuplementos.com.ar/"
     },
     {
       "orden": 5,
       "tipo": "indumentaria",
-      "titulo": "MUSCULOSA SPORT Electric",
+      "titulo": "Top Con Tiras",
       "file": "generated/daily/current/05.jpg",
-      "caption": "MUSCULOSA SPORT Electric\n\nMAXUP Suplementos\n🛒 Mirá precios, stock y productos:\nhttps://maxupsuplementos.com.ar/"
+      "caption": "Top Con Tiras\n\nMAXUP Suplementos\n🛒 Mirá precios, stock y productos:\nhttps://maxupsuplementos.com.ar/"
     }
   ]
 }
