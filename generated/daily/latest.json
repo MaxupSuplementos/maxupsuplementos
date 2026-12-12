@@ -1,42 +1,42 @@
 {
-  "fecha": "2026-12-11",
-  "generado": "2026-12-11T06:48:39.137Z",
+  "fecha": "2026-12-12",
+  "generado": "2026-12-12T05:47:47.260Z",
   "cantidad": 5,
   "items": [
     {
       "orden": 1,
       "tipo": "suplemento",
-      "titulo": "Whey Protein Platinum 3Kg - Vainilla",
+      "titulo": "L-Carnitine 1000 X60 Comp",
       "file": "generated/daily/current/01.jpg",
-      "caption": "Whey Protein Platinum 3Kg - Vainilla\n\nMAXUP Suplementos\n🛒 Mirá precios, stock y productos:\nhttps://maxupsuplementos.com.ar/"
+      "caption": "L-Carnitine 1000 X60 Comp\n\nMAXUP Suplementos\n🛒 Mirá precios, stock y productos:\nhttps://maxupsuplementos.com.ar/"
     },
     {
       "orden": 2,
       "tipo": "suplemento",
-      "titulo": "Whey y Creatina Doypack 2lb - Chocolate",
+      "titulo": "Vitamina C (Acido Ascorbico)",
       "file": "generated/daily/current/02.jpg",
-      "caption": "Whey y Creatina Doypack 2lb - Chocolate\n\nMAXUP Suplementos\n🛒 Mirá precios, stock y productos:\nhttps://maxupsuplementos.com.ar/"
+      "caption": "Vitamina C (Acido Ascorbico)\n\nMAXUP Suplementos\n🛒 Mirá precios, stock y productos:\nhttps://maxupsuplementos.com.ar/"
     },
     {
       "orden": 3,
       "tipo": "suplemento",
-      "titulo": "Astaxantina 30cap",
+      "titulo": "Hand grip regulable de 5 a 60kg",
       "file": "generated/daily/current/03.jpg",
-      "caption": "Astaxantina 30cap\n\nMAXUP Suplementos\n🛒 Mirá precios, stock y productos:\nhttps://maxupsuplementos.com.ar/"
+      "caption": "Hand grip regulable de 5 a 60kg\n\nMAXUP Suplementos\n🛒 Mirá precios, stock y productos:\nhttps://maxupsuplementos.com.ar/"
     },
     {
       "orden": 4,
       "tipo": "suplemento",
-      "titulo": "IDN Simple",
+      "titulo": "Platinum Whey Protein X 2 Lb Pote - Vainilla",
       "file": "generated/daily/current/04.jpg",
-      "caption": "IDN Simple\n\nMAXUP Suplementos\n🛒 Mirá precios, stock y productos:\nhttps://maxupsuplementos.com.ar/"
+      "caption": "Platinum Whey Protein X 2 Lb Pote - Vainilla\n\nMAXUP Suplementos\n🛒 Mirá precios, stock y productos:\nhttps://maxupsuplementos.com.ar/"
     },
     {
       "orden": 5,
       "tipo": "indumentaria",
-      "titulo": "Calza Larga Batik con Frunce",
+      "titulo": "Vestido Deportivo con Tiras",
       "file": "generated/daily/current/05.jpg",
-      "caption": "Calza Larga Batik con Frunce\n\nMAXUP Suplementos\n🛒 Mirá precios, stock y productos:\nhttps://maxupsuplementos.com.ar/"
+      "caption": "Vestido Deportivo con Tiras\n\nMAXUP Suplementos\n🛒 Mirá precios, stock y productos:\nhttps://maxupsuplementos.com.ar/"
     }
   ]
 }
