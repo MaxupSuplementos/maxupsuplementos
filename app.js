@@ -3411,7 +3411,7 @@ function fotoCatalogoProducto(url){
 }
 
 // Si falla la copia o el optimizador, reintentar contra la URL original.
-function recuperarImagenProducto(img){
+function recuperarImagenProducto(img, esNovedad){
   if (!img) return;
   var actual = img.currentSrc || img.src || '';
   if (img.dataset.originalIntentado !== '1') {
@@ -3433,6 +3433,11 @@ function recuperarImagenProducto(img){
         }
       }
     } catch(e) {}
+  }
+  if (esNovedad) {
+    const track = img.closest('#nuevosTrack');
+    if (track && track._retirarFotoFallida) track._retirarFotoFallida(img);
+    return;
   }
   img.onerror = null;
   img.src = getFallbackImg();
@@ -8622,7 +8627,11 @@ function renderNuevosIngresos(){
   var nuevos = [], vistos = new Set(), porProducto = new Map();
   function clave(marca,nombre){ return String(marca||'').trim().toUpperCase()+'||'+String(nombre||'').trim().toUpperCase(); }
   PRODUCTS.forEach(function(p){
-    if(_stockProducto_(p)>0) porProducto.set(clave(p.brand,p.name),p);
+    if(_stockProducto_(p)<=0)return;
+    var fotos=[p.img].concat(p.imgs_gallery||[],Object.values(p.imgs||{}))
+      .filter(src=>typeof src==='string').map(src=>src.trim())
+      .filter(src=>src&&!/(?:^|\/)logo(?:-transparent)?\.png(?:[?#&]|$)/i.test(src));
+    if(fotos.length)porProducto.set(clave(p.brand,p.name),{producto:p,fotos:[...new Set(fotos)]});
   });
   // El servidor ya devuelve la secuencia más reciente primero; los sabores
   // de un mismo producto ocupan juntos un solo lugar en el carrusel.
@@ -8632,20 +8641,42 @@ function renderNuevosIngresos(){
     if(!porProducto.has(key)) key=clave(it.marca,nombre);
     if(!porProducto.has(key)||vistos.has(key))continue;
     vistos.add(key); nuevos.push(porProducto.get(key));
-    if(nuevos.length===NUEVOS_MAX_SUP)break;
   }
-  sec.style.display = nuevos.length ? 'block' : 'none';
-  track.innerHTML = nuevos.map(function(p){
-    // p.imgs es un mapa sabor→imagen (objeto), no un array: usar p.img o la primera del mapa
-    var imgSrc = p.img || (p.imgs ? (Object.values(p.imgs)[0] || '') : '');
-    return '<div class="nuevos-card" onclick="openProdModal(\''+p.id+'\')">'
-      + (imgSrc ? '<img src="'+fotoCatalogoProducto(imgSrc)+'" alt="'+p.name+'" loading="lazy" onerror="recuperarImagenProducto(this)" style="background:#1a1a2e">' : '<div style="aspect-ratio:1;display:flex;align-items:center;justify-content:center;font-size:2.5rem;background:#111">'+p.emoji+'</div>')
+  function atributo(valor){
+    return String(valor||'').replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');
+  }
+  function tarjeta(ingreso, indice){
+    var p=ingreso.producto;
+    return '<div class="nuevos-card" data-indice-ingreso="'+indice+'" onclick="openProdModal(\''+p.id+'\')">'
+      + '<img src="'+atributo(fotoCatalogoProducto(ingreso.fotos[0]))+'" alt="'+atributo(p.name)+'" loading="lazy" onerror="recuperarImagenProducto(this,true)" style="background:#1a1a2e">'
       + '<div class="nuevos-card-body">'
       + '<div class="nuevos-card-brand">'+p.brand+'</div>'
       + '<div class="nuevos-card-name">'+p.name+'</div>'
       + '<div class="nuevos-card-price">'+fmt(p.price)+'</div>'
       + '</div></div>';
-  }).join('');
+  }
+  var siguiente=Math.min(nuevos.length,NUEVOS_MAX_SUP);
+  track._retirarFotoFallida=function(img){
+    var card=img.closest('.nuevos-card');
+    if(!card||card.parentElement!==track)return;
+    var fotos=nuevos[Number(card.dataset.indiceIngreso)].fotos;
+    var intento=Number(img.dataset.indiceFoto||0)+1;
+    if(intento<fotos.length){
+      img.dataset.indiceFoto=intento;
+      delete img.dataset.originalIntentado;
+      img.src=fotoCatalogoProducto(fotos[intento]);
+      return;
+    }
+    img.onerror=null;
+    card.remove();
+    if(siguiente<nuevos.length){
+      track.insertAdjacentHTML('beforeend',tarjeta(nuevos[siguiente],siguiente));
+      siguiente++;
+    }
+    sec.style.display=track.children.length?'block':'none';
+  };
+  sec.style.display = siguiente ? 'block' : 'none';
+  track.innerHTML = nuevos.slice(0,siguiente).map(tarjeta).join('');
   _initAutoCarousel(track);
 }
 

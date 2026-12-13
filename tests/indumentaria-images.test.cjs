@@ -19,12 +19,12 @@ assert.equal(
   'si falla el optimizador debe recuperar la foto original de i.ibb.co',
 );
 
-assert.match(html, /function recuperarImagenI\(img\)/,
+assert.match(html, /function recuperarImagenI\(img,\s*\w+\)/,
   'debe existir un manejador común de errores de imagen');
 assert.match(html, /loading="lazy" onerror="recuperarImagenI\(this\)"/,
   'las tarjetas del catálogo deben activar la carga de respaldo');
-assert.match(html, /nuevos-card-img[\s\S]*?onerror="recuperarImagenI\(this\)"/,
-  'los nuevos ingresos también deben activar la carga de respaldo');
+assert.match(html, /class="nuevos-card-img"[^>]*>[\s\S]*?onerror="recuperarFotoNuevosI\(this\)"/,
+  'los nuevos ingresos deben usar el respaldo con retiro de tarjetas sin foto');
 assert.match(html, /ci-thumb-i[\s\S]*?onerror="recuperarImagenI\(this\)"/,
   'las miniaturas del carrito también deben activar la carga de respaldo');
 

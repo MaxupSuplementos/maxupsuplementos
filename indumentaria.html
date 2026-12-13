@@ -434,17 +434,18 @@ function originalImgI(url){
   return url;
 }
 
-function recuperarImagenI(img){
-  if(!img||img.dataset.fallbackOriginal==='1'){
-    if(img){img.onerror=null;img.style.visibility='hidden';}
-    return;
+function recuperarImagenI(img,alAgotar){
+  if(!img)return;
+  if(img.dataset.fallbackOriginal!=='1'){
+    var actual=img.currentSrc||img.src||'';
+    var original=originalImgI(actual);
+    if(original&&original!==actual){
+      img.dataset.fallbackOriginal='1';
+      img.src=original;
+      return;
+    }
   }
-  var original=originalImgI(img.currentSrc||img.src||'');
-  if(original&&original!==(img.currentSrc||img.src||'')){
-    img.dataset.fallbackOriginal='1';
-    img.src=original;
-    return;
-  }
+  if(alAgotar){alAgotar(img);return;}
   img.onerror=null;
   img.style.visibility='hidden';
 }
@@ -1064,6 +1065,11 @@ function _detectarNuevosI(){
 var NUEVOS_SERVER_I=null;   // lista de {marca,nombre} del servidor (igual para todos)
 var NUEVOS_MAX_I=20;        // máximo de prendas en el carrusel de indumentaria
 
+function recuperarFotoNuevosI(img){
+  var track=img.closest('#nuevosTrackI');
+  if(track)recuperarImagenI(img,track._retirarFotoFallida);
+}
+
 function renderNuevosI(){
   var sec=document.getElementById('nuevosSecI');
   var track=document.getElementById('nuevosTrackI');
@@ -1071,29 +1077,59 @@ function renderNuevosI(){
 
   var nuevos=[], vistos=new Set(), porPrenda=new Map();
   function clave(p){return [p.marca,p.codigo,p.nombre].map(function(v){return String(v||'').trim().toUpperCase();}).join('||');}
+  function atributo(valor){
+    return String(valor||'').replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');
+  }
   PRODS_ALL.forEach(function(p,idx){
-    if(p.stock>0 && p.genero===generoA)porPrenda.set(clave(p),{prenda:p,indice:idx});
+    if(p.stock>0&&p.genero===generoA)porPrenda.set(clave(p),{prenda:p,indice:idx});
   });
   for(var it of (NUEVOS_SERVER_I||[])){
     var key=clave(it);
-    if(!porPrenda.has(key)||vistos.has(key))continue;
-    vistos.add(key); nuevos.push(porPrenda.get(key));
-    if(nuevos.length===NUEVOS_MAX_I)break;
+    var ingreso=porPrenda.get(key);
+    if(!ingreso||vistos.has(key))continue;
+    var p=ingreso.prenda;
+    var fotos=(Array.isArray(p.imagenes)?p.imagenes:[])
+      .concat(Array.isArray(p.imgs)?p.imgs:[],p.img)
+      .filter(function(url){return typeof url==='string'&&/^https?:\/\/[^/\s]+/i.test(url.trim());})
+      .map(function(url){return proxyImg(url.trim());});
+    if(!fotos.length)continue;
+    ingreso.fotos=Array.from(new Set(fotos));
+    vistos.add(key); nuevos.push(ingreso);
   }
-  sec.style.display=nuevos.length?'block':'none';
-  track.innerHTML=nuevos.map(function(ingreso){
+  function tarjeta(ingreso,posicion){
     var p=ingreso.prenda;
     var idx=ingreso.indice;
-    var imgUrl=proxyImg(p.imagenes&&p.imagenes.length?p.imagenes[0]:(p.img||''));
     var enOferta=p.en_oferta===true&&Number(p.precio_regular)>Number(p.precio);
-    return '<div class="nuevos-card" onclick="aModal('+idx+')">'
-      +'<div class="nuevos-card-img">'+(imgUrl?'<img src="'+imgUrl+'" alt="'+p.nombre+'" loading="lazy" onerror="recuperarImagenI(this)">':'<span style="font-size:2.5rem;display:flex;align-items:center;justify-content:center;height:100%">👗</span>')+'</div>'
+    return '<div class="nuevos-card" onclick="aModal('+idx+')" data-ingreso="'+posicion+'">'
+      +'<div class="nuevos-card-img"><img src="'+atributo(ingreso.fotos[0])+'" alt="'+atributo(p.nombre)+'" data-foto="0" loading="lazy" onerror="recuperarFotoNuevosI(this)"></div>'
       +'<div class="nuevos-card-body">'
       +'<div class="nuevos-card-brand">'+(p.marca||'')+'</div>'
       +'<div class="nuevos-card-name">'+p.nombre+'</div>'
       +'<div class="nuevos-card-price'+(enOferta?' oferta':'')+'">'+(enOferta?'OFERTA ':'')+'$'+p.precio.toLocaleString('es-AR')+'</div>'
       +'</div></div>';
-  }).join('');
+  }
+  var siguienteIngreso=Math.min(nuevos.length,NUEVOS_MAX_I);
+  track._retirarFotoFallida=function(img){
+    var card=img.closest('.nuevos-card');
+    if(!card||card.parentNode!==track)return;
+    var fotos=nuevos[Number(card.dataset.ingreso)].fotos;
+    var siguienteFoto=Number(img.dataset.foto)+1;
+    if(siguienteFoto<fotos.length){
+      img.dataset.foto=String(siguienteFoto);
+      delete img.dataset.fallbackOriginal;
+      img.src=fotos[siguienteFoto];
+      return;
+    }
+    img.onerror=null;
+    card.remove();
+    if(siguienteIngreso<nuevos.length){
+      track.insertAdjacentHTML('beforeend',tarjeta(nuevos[siguienteIngreso],siguienteIngreso));
+      siguienteIngreso++;
+    }
+    if(!track.children.length)sec.style.display='none';
+  };
+  sec.style.display=nuevos.length?'block':'none';
+  track.innerHTML=nuevos.slice(0,siguienteIngreso).map(tarjeta).join('');
   _initAutoCarousel(track);
 }
 
