@@ -56,6 +56,9 @@ body{background:var(--bg);color:var(--white);font-family:"DM Sans",sans-serif;mi
 .price-filter input[type=number]{-moz-appearance:textfield;appearance:textfield}
 .price-filter button{padding:9px 12px;background:transparent;color:var(--gray);border:1px solid var(--bdr);border-radius:9px;font:600 .75rem "DM Sans",sans-serif;cursor:pointer}
 .price-filter button:hover{border-color:var(--cyan);color:var(--cyan)}
+.orden-catalogo-i{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:10px 0 16px}
+.orden-catalogo-i select{max-width:100%;padding:9px 12px;background:#1a1a2e;color:var(--white);border:1px solid rgba(0,200,255,.25);border-radius:9px;font:600 .85rem "DM Sans",sans-serif}
+.orden-catalogo-i select:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
 .info{color:var(--gray);font-size:.78rem;margin:14px 0 4px}
 /* GRID */
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(185px,1fr));gap:13px;margin-top:12px}
@@ -312,6 +315,16 @@ body{background:var(--bg);color:var(--white);font-family:"DM Sans",sans-serif;mi
     <label>Hasta $ <input id="precioMaxI" type="number" min="0" step="1" inputmode="numeric" placeholder="Máximo" oninput="setPrecioI()"></label>
     <button type="button" onclick="clearPrecioI()">Limpiar precio</button>
   </div>
+  <div class="orden-catalogo-i">
+    <label class="price-filter-title" for="filtroOrdenI">Ordenar por</label>
+    <select id="filtroOrdenI" onchange="setOrdenI(this.value)">
+      <option value="default">Orden habitual</option>
+      <option value="precio-asc">Precio: menor a mayor</option>
+      <option value="precio-desc">Precio: mayor a menor</option>
+      <option value="marca-asc">Marca: A — Z</option>
+      <option value="marca-desc">Marca: Z — A</option>
+    </select>
+  </div>
 
   <div class="info-row">
     <div class="info" id="info"></div>
@@ -378,6 +391,8 @@ var PRODS_ALL=[];
 var PRODS=PRODS_ALL.slice();
 var generoA='M',catA='all',marcaA='all',busqA='',pag=1,PPP=20;
 var precioMinI=0,precioMaxI=null;
+var ordenI='default';
+var ORDENES_I=['default','precio-asc','precio-desc','marca-asc','marca-desc'];
 var mProd=null,mSelTalle=null,mSelColor=null;
 var _restaurandoModalI=false;
 var API='https://script.google.com/macros/s/AKfycbwUujcSoSyBWLLla-LOdovJmTDan-DP3O9Gp0k_MSupTHGEPB55TCZqllvGmEK6vlk/exec';
@@ -434,6 +449,7 @@ function syncURL(){
   if(busqA)p.set('buscar',busqA);
   if(precioMinI>0)p.set('precio_min',precioMinI);
   if(precioMaxI!==null)p.set('precio_max',precioMaxI);
+  if(ordenI!=='default')p.set('orden',ordenI);
   if(pag>1)p.set('pag',pag);
   var qs=p.toString();
   history.replaceState(null,'',location.pathname+(qs?'?'+qs:''));
@@ -452,6 +468,9 @@ function readURL(){
   if(precioMinI>0)document.getElementById('precioMinI').value=precioMinI;
   if(precioMaxI!==null)document.getElementById('precioMaxI').value=precioMaxI;
   if(p.get('pag'))pag=parseInt(p.get('pag'))||1;
+  var ordenURL=p.get('orden');
+  if(ORDENES_I.indexOf(ordenURL)>=0)ordenI=ordenURL;
+  document.getElementById('filtroOrdenI').value=ordenI;
   document.querySelectorAll('.gtab').forEach(function(b){b.classList.toggle('on',b.getAttribute('data-g')===generoA);});
 }
 
@@ -479,7 +498,7 @@ function clearPrecioI(){
 
 function getFil(){
   var q=busqA.toLowerCase().replace('#','');
-  return PRODS.filter(function(p){
+  var filtradas=PRODS.filter(function(p){
     if(p.genero!==generoA)return false;
     if(catA!=='all'&&p.cat!==catA)return false;
     if(marcaA!=='all'&&p.marca!==marcaA)return false;
@@ -488,6 +507,20 @@ function getFil(){
     if(q&&!(p.nombre.toLowerCase().indexOf(q)>=0)&&!(p.marca.toLowerCase().indexOf(q)>=0)&&!(String(p.codigo||'').replace('#','').indexOf(q)>=0))return false;
     return true;
   });
+  if(ordenI==='precio-asc')return filtradas.sort(function(a,b){return Number(a.precio)-Number(b.precio);});
+  if(ordenI==='precio-desc')return filtradas.sort(function(a,b){return Number(b.precio)-Number(a.precio);});
+  if(ordenI==='marca-asc'||ordenI==='marca-desc')return filtradas.sort(function(a,b){
+    var marca=String(a.marca||'').localeCompare(String(b.marca||''),'es',{sensitivity:'base'});
+    return (ordenI==='marca-desc'?-marca:marca)||String(a.nombre||'').localeCompare(String(b.nombre||''),'es');
+  });
+  return filtradas;
+}
+
+function setOrdenI(valor){
+  ordenI=ORDENES_I.indexOf(valor)>=0?valor:'default';
+  pag=1;
+  if(PRODS_ALL.length)render();
+  syncURL();
 }
 
 function buildFiltros(){
@@ -957,7 +990,7 @@ function filtrarAgotados(prendas){
 async function cargarSheets(){
   mostrarCargando();
   try{
-    var r=await fetch(API+'?accion=indumentaria');
+    var r=await fetch(API+'?accion=indumentaria&_='+Date.now(),{cache:'no-store'});
     if(!r.ok){mostrarError();return;}
     var d=await r.json();
     if(!d.ok||!d.prendas||!d.prendas.length){mostrarError();return;}
@@ -1028,35 +1061,21 @@ function renderNuevosI(){
   var track=document.getElementById('nuevosTrackI');
   if(!sec||!track)return;
 
-  var nuevos=[],vistos={};
-  function _add(p){if(!p)return;var k=(p.marca||'')+'||'+(p.codigo||'')+'||'+p.nombre;if(vistos[k])return;vistos[k]=1;nuevos.push(p);}
-
-  if(NUEVOS_SERVER_I && NUEVOS_SERVER_I.length){
-    // ── ÚNICA FUENTE: el servidor → todos los dispositivos ven LO MISMO ──
-    NUEVOS_SERVER_I.forEach(function(it){
-      var marca=(it.marca||'').toUpperCase();
-      var prod=PRODS_ALL.find(function(p){
-        return (p.marca||'').toUpperCase()===marca && p.nombre===it.nombre &&
-               (it.codigo ? String(p.codigo||'')===String(it.codigo) : true);
-      });
-      // Solo ingresos del género de la solapa activa → nunca mezclar hombre/mujer
-      if(prod && prod.stock>0 && prod.genero===generoA) _add(prod);
-    });
+  var nuevos=[], vistos=new Set(), porPrenda=new Map();
+  function clave(p){return [p.marca,p.codigo,p.nombre].map(function(v){return String(v||'').trim().toUpperCase();}).join('||');}
+  PRODS_ALL.forEach(function(p,idx){
+    if(p.stock>0 && p.genero===generoA)porPrenda.set(clave(p),{prenda:p,indice:idx});
+  });
+  for(var it of (NUEVOS_SERVER_I||[])){
+    var key=clave(it);
+    if(!porPrenda.has(key)||vistos.has(key))continue;
+    vistos.add(key); nuevos.push(porPrenda.get(key));
+    if(nuevos.length===NUEVOS_MAX_I)break;
   }
-  // Respaldo SOLO si el servidor no trajo NINGÚN ingreso de este género
-  // (servidor caído / sin novedades). En operación normal el carrusel = lo que
-  // el servidor detecta como nuevo o repuesto (no depende del orden de planilla).
-  if(nuevos.length===0){
-    PRODS_ALL.filter(function(p){return p.stock>0 && p.genero===generoA;})
-      .slice(-12).reverse().forEach(_add);
-  }
-
-  nuevos=nuevos.slice(0,NUEVOS_MAX_I);
-
-  if(nuevos.length<3){sec.style.display='none';return;}
-  sec.style.display='block';
-  track.innerHTML=nuevos.map(function(p){
-    var idx=PRODS_ALL.indexOf(p);
+  sec.style.display=nuevos.length?'block':'none';
+  track.innerHTML=nuevos.map(function(ingreso){
+    var p=ingreso.prenda;
+    var idx=ingreso.indice;
     var imgUrl=proxyImg(p.imagenes&&p.imagenes.length?p.imagenes[0]:(p.img||''));
     var enOferta=p.en_oferta===true&&Number(p.precio_regular)>Number(p.precio);
     return '<div class="nuevos-card" onclick="aModal('+idx+')">'
@@ -1071,17 +1090,18 @@ function renderNuevosI(){
 }
 
 // ── CARRUSEL AUTOMATICO ──
-// Se desliza solo, despacio, en loop infinito. Se pausa al pasar el mouse
+// Se desliza solo y vuelve al primero al llegar al final. Se pausa al pasar el mouse
 // (o al tocar en mobile) y sigue solo al salir.
 function _initAutoCarousel(track){
-  if(!track || track.children.length < 3) return;
-  track.innerHTML = track.innerHTML + track.innerHTML;
+  if(!track) return;
+  if(track._autoRaf) cancelAnimationFrame(track._autoRaf);
   // Clave: scroll INSTANTANEO y SIN scroll-snap (la CSS tiene scroll-snap-type
   // mandatory, que imanta a cada tarjeta y pelea con el auto-scroll).
   track.style.scrollBehavior = 'auto';
   track.style.scrollSnapType = 'none';
-  track._paused = false; track._dragging = false; track._moved = false;
-  track._pos = 0;
+  track._paused = !!(track._hovering || track._touching); track._dragging = false; track._moved = false;
+  track._pos = track.scrollLeft = 0;
+  if(track.children.length < 3 || (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches))return;
   if(!track._autoHover){
     track._autoHover = true;
     track.style.cursor = 'grab';
@@ -1132,13 +1152,14 @@ function _initAutoCarousel(track){
     window.addEventListener('mouseup', function(){ if(track._dragging){ track._dragging = false; track.style.cursor = 'grab'; resync(); resumeWhenSettled(); } });
     track.addEventListener('click', function(e){ if(track._moved){ e.stopPropagation(); e.preventDefault(); track._moved = false; } }, true);
   }
-  if(track._autoRaf) cancelAnimationFrame(track._autoRaf);
   var SPEED = 0.5; // px por frame (~30px/s) — lento para apreciar el efecto
-  function step(){
-    if(!track._paused && !track._dragging){
-      var half = track.scrollWidth / 2;
-      track._pos += SPEED;
-      if(half > 0 && track._pos >= half) track._pos -= half;
+  var inicio = performance.now()+1600, volver = 0;
+  function step(now){
+    var final = track.scrollWidth-track.clientWidth;
+    if(now>=inicio && final>0 && !track._paused && !track._dragging){
+      if(track._pos<final){track._pos=Math.min(final,track._pos+SPEED); volver=0;}
+      else if(!volver){volver=now+1200;}
+      else if(now>=volver){track._pos=0; volver=0; inicio=now+1600;}
       track.scrollLeft = track._pos;
     }
     track._autoRaf = requestAnimationFrame(step);

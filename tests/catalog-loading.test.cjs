@@ -31,9 +31,9 @@ assert.match(app, /let ITEMS_POR_PAGINA = 12/,
 assert.match(app, /cardIndex<4\?'eager':'lazy'/,
   'solo las primeras imágenes visibles deben competir por la red');
 
-const version = '20261116-liquidaciones';
-assert.match(index, new RegExp(`app\\.js\\?v=${version}`));
-assert.match(sw, new RegExp(`app\\.js\\?v=${version}`));
+const versionedApp = index.match(/<script src="(app\.js\?v=[^"\s]+)" defer>/);
+assert.ok(versionedApp, 'index debe cargar una versión explícita de app.js');
+assert.ok(sw.includes(`'./${versionedApp[1]}'`), 'el cache debe incluir esa misma versión de app.js');
 assert.match(sw, /return cached \|\| actualizacion/,
   'los recursos versionados deben abrir desde cache sin esperar a la red');
 

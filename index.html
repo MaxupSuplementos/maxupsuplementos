@@ -339,12 +339,14 @@
       </div>
     </div>
     <div class="filtro-group filtro-group-orden">
-      <select class="filtro-select" id="filtroOrden" onchange="onOrdenFilter(this.value)">
+      <select class="filtro-select" id="filtroOrden" aria-label="Ordenar suplementos" onchange="onOrdenFilter(this.value)">
         <option value="default">ORDENAR POR</option>
-        <option value="precio-asc">💲 Menor precio</option>
-        <option value="precio-desc">💲 Mayor precio</option>
-        <option value="nombre-asc">🔤 A — Z</option>
-        <option value="nombre-desc">🔤 Z — A</option>
+        <option value="precio-asc">Precio: menor a mayor</option>
+        <option value="precio-desc">Precio: mayor a menor</option>
+        <option value="marca-asc">Marca: A — Z</option>
+        <option value="marca-desc">Marca: Z — A</option>
+        <option value="nombre-asc">Producto: A — Z</option>
+        <option value="nombre-desc">Producto: Z — A</option>
         <option value="stock-desc">📦 Mayor stock</option>
       </select>
     </div>
@@ -962,7 +964,7 @@ function closeMobileMenu(){
 }
 </script>
 
-<script src="app.js?v=20261116-liquidaciones" defer></script>
+<script src="app.js?v=20261212-orden-catalogos" defer></script>
 </div><!-- /appContent -->
 </body>
 </html>

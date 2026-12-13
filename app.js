@@ -3352,6 +3352,7 @@ function syncURLIndex(){
   if(paginaActual>1)p.set('pag',paginaActual);
   if(precioMin>0)p.set('precio_min',precioMin);
   if(precioMax!==null)p.set('precio_max',precioMax);
+  if(activeOrden!=='default')p.set('orden',activeOrden);
   var qs=p.toString();
   history.replaceState(null,'',location.pathname+(qs?'?'+qs:'')+(location.hash||''));
 }
@@ -3362,6 +3363,10 @@ function readURLIndex(){
   if(p.get('marca')){activeBrand=p.get('marca').toLowerCase();var fb=document.getElementById('filtroBrand');if(fb)fb.value=activeBrand;}
   if(p.get('buscar')){activeSearch=p.get('buscar').toLowerCase().trim();var si=document.getElementById('searchInput');if(si)si.value=p.get('buscar');}
   if(p.get('pag'))paginaActual=parseInt(p.get('pag'))||1;
+  var ordenURL=p.get('orden');
+  if(Object.prototype.hasOwnProperty.call(_ordenLabels,ordenURL))activeOrden=ordenURL;
+  var ordenSelect=document.getElementById('filtroOrden');
+  if(ordenSelect)ordenSelect.value=activeOrden;
   var minURL=Number(p.get('precio_min'));
   var maxURL=Number(p.get('precio_max')||p.get('precio'));
   if(Number.isFinite(minURL)&&minURL>0)precioMin=minURL;
@@ -3631,6 +3636,10 @@ function applyFilters(){
     visibles.sort(function(a,b){
       if(activeOrden==='precio-asc') return Number(a.price||0) - Number(b.price||0);
       if(activeOrden==='precio-desc') return Number(b.price||0) - Number(a.price||0);
+      if(activeOrden==='marca-asc'||activeOrden==='marca-desc'){
+        var marca = String(a.brand||'').localeCompare(String(b.brand||''), 'es', {sensitivity:'base'});
+        return (activeOrden==='marca-desc'?-marca:marca) || String(a.name||'').localeCompare(String(b.name||''), 'es');
+      }
       if(activeOrden==='nombre-asc') return String(a.name||'').localeCompare(String(b.name||''), 'es');
       if(activeOrden==='nombre-desc') return String(b.name||'').localeCompare(String(a.name||''), 'es');
       if(activeOrden==='stock-desc') return _stockProducto_(b) - _stockProducto_(a);
@@ -3701,14 +3710,14 @@ function _cardStock(card){
 
 // ── #2 ORDENAR POR ──
 function onOrdenFilter(val){
-  activeOrden = val;
+  activeOrden = Object.prototype.hasOwnProperty.call(_ordenLabels,val) ? val : 'default';
   paginaActual = 1;
   applyFilters();syncURLIndex();
 }
 
 // ── #3 CHIPS FILTROS ACTIVOS ──
 var _tipoLabels = {favoritos:'❤️ Favoritos',proteina:'🥛 Proteinas',gainer:'💪 Gainers',creatina:'⚡ Creatinas',aminoacido:'🧬 Aminoacidos',vitamin:'💊 Vitaminas',magnesio:'🧲 Magnesio/Omega',preworkout:'🔥 Pre-Entreno',quemador:'🌡️ Quemadores',colageno:'🦴 Colageno',hidratacion:'💧 Hidratacion',barra:'🍴 Alimentos',shaker:'🥤 Shakers',quimicos:'💉 Hormonales',accesorio:'🏋️ Accesorios',otros:'📦 Otros',combo:'🎁 Combos'};
-var _ordenLabels = {'precio-asc':'💲 Menor precio','precio-desc':'💲 Mayor precio','nombre-asc':'🔤 A-Z','nombre-desc':'🔤 Z-A','stock-desc':'📦 Mayor stock'};
+var _ordenLabels = {'precio-asc':'💲 Menor precio','precio-desc':'💲 Mayor precio','marca-asc':'🔤 Marca A-Z','marca-desc':'🔤 Marca Z-A','nombre-asc':'🔤 Producto A-Z','nombre-desc':'🔤 Producto Z-A','stock-desc':'📦 Mayor stock'};
 
 function renderFiltrosActivos(){
   var cont = document.getElementById('filtrosActivos');
@@ -8590,7 +8599,7 @@ function _detectarNuevosIngresos(){
 }
 
 var _nuevosServer = null;       // lista de {marca,nombre} calculada en el servidor (global)
-var NUEVOS_MAX_SUP = 15;        // máximo de productos en el carrusel de suplementos
+var NUEVOS_MAX_SUP = 20;
 
 function renderNuevosIngresos(){
   var sec = document.getElementById('nuevosSection');
@@ -8600,26 +8609,22 @@ function renderNuevosIngresos(){
   // Esperar SIEMPRE la lista del servidor. Si todavía no llegó (entrada inicial
   // o carga desde cache), NO mostrar relleno con los últimos de la planilla:
   // dejar la sección oculta hasta tener los ingresos correctos (evita el parpadeo).
-  if(!_nuevosServer || !_nuevosServer.length){ sec.style.display = 'none'; return; }
-
-  var nuevos = [], vistos = {};
-  function _add(p){ if(!p) return; var k=(p.brand||'')+'||'+p.name; if(vistos[k]) return; vistos[k]=1; nuevos.push(p); }
-
-  // ── ÚNICA FUENTE: el servidor → TODOS los dispositivos ven EXACTAMENTE lo mismo ──
-  _nuevosServer.forEach(function(it){
-    var base = (typeof _extraerSabor==='function') ? _extraerSabor(it.nombre||'').base : (it.nombre||'');
-    var marca = (it.marca||'').toUpperCase();
-    var prod = PRODUCTS.find(function(p){
-      return (p.brand||'').toUpperCase()===marca &&
-             ((p.name||'')===base || (p.name||'')===(it.nombre||''));
-    });
-    if(prod && prod.flavors && prod.flavors.reduce(function(s,f){return s+f.stock},0)>0) _add(prod);
+  var nuevos = [], vistos = new Set(), porProducto = new Map();
+  function clave(marca,nombre){ return String(marca||'').trim().toUpperCase()+'||'+String(nombre||'').trim().toUpperCase(); }
+  PRODUCTS.forEach(function(p){
+    if(_stockProducto_(p)>0) porProducto.set(clave(p.brand,p.name),p);
   });
-
-  nuevos = nuevos.slice(0, NUEVOS_MAX_SUP);
-
-  if(nuevos.length < 3){ sec.style.display = 'none'; return; }
-  sec.style.display = 'block';
+  // El servidor ya devuelve la secuencia más reciente primero; los sabores
+  // de un mismo producto ocupan juntos un solo lugar en el carrusel.
+  for(var it of (_nuevosServer||[])){
+    var nombre=String(it.nombre||'').trim();
+    var key=clave(it.marca,_extraerSabor(nombre).base);
+    if(!porProducto.has(key)) key=clave(it.marca,nombre);
+    if(!porProducto.has(key)||vistos.has(key))continue;
+    vistos.add(key); nuevos.push(porProducto.get(key));
+    if(nuevos.length===NUEVOS_MAX_SUP)break;
+  }
+  sec.style.display = nuevos.length ? 'block' : 'none';
   track.innerHTML = nuevos.map(function(p){
     // p.imgs es un mapa sabor→imagen (objeto), no un array: usar p.img o la primera del mapa
     var imgSrc = p.img || (p.imgs ? (Object.values(p.imgs)[0] || '') : '');
@@ -8635,21 +8640,20 @@ function renderNuevosIngresos(){
 }
 
 // ── CARRUSEL AUTOMATICO ───────────────────────────────────────
-// Se desliza solo, despacio y en loop infinito. Se PAUSA al pasar el mouse (o al
+// Se desliza solo y vuelve al primero al llegar al final. Se PAUSA al pasar el mouse (o al
 // tocar) y ahi mismo se puede mover con la rueda o arrastrando para volver a un
 // producto que ya paso. Al salir, sigue solo desde donde quedo. El scroll manual
 // es DIRECTO (sin animacion), por eso no vibra.
 function _initAutoCarousel(track){
-  if(!track || track.children.length < 3) return;
-  // Duplicar el contenido para un loop SIN saltos. renderNuevosIngresos reescribe
-  // innerHTML antes de llamar aca, asi que no se acumula en cada render.
-  track.innerHTML = track.innerHTML + track.innerHTML;
+  if(!track) return;
+  if(track._autoRaf) cancelAnimationFrame(track._autoRaf);
   // Clave: scroll INSTANTANEO (la CSS tiene scroll-behavior:smooth, que al mover
   // 60x/seg amontona animaciones y se traba) y SIN scroll-snap (que imanta y pelea).
   track.style.scrollBehavior = 'auto';
   track.style.scrollSnapType = 'none';
-  track._paused = false; track._dragging = false; track._moved = false;
-  track._pos = 0;
+  track._paused = !!(track._hovering || track._touching); track._dragging = false; track._moved = false;
+  track._pos = track.scrollLeft = 0;
+  if(track.children.length < 3 || (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches))return;
   if(!track._autoHover){
     track._autoHover = true;
     track.style.cursor = 'grab';
@@ -8703,13 +8707,14 @@ function _initAutoCarousel(track){
     // Si fue un arrastre, no abrir el producto al soltar
     track.addEventListener('click', function(e){ if(track._moved){ e.stopPropagation(); e.preventDefault(); track._moved = false; } }, true);
   }
-  if(track._autoRaf) cancelAnimationFrame(track._autoRaf);
   var SPEED = 0.5; // px por frame (~30px/s) — lento para apreciar el efecto
-  function step(){
-    if(!track._paused && !track._dragging){
-      var half = track.scrollWidth / 2;
-      track._pos += SPEED;
-      if(half > 0 && track._pos >= half) track._pos -= half;
+  var inicio = performance.now()+1600, volver = 0;
+  function step(now){
+    var final = track.scrollWidth-track.clientWidth;
+    if(now>=inicio && final>0 && !track._paused && !track._dragging){
+      if(track._pos<final){ track._pos=Math.min(final,track._pos+SPEED); volver=0; }
+      else if(!volver){ volver=now+1200; }
+      else if(now>=volver){ track._pos=0; volver=0; inicio=now+1600; }
       track.scrollLeft = track._pos;
     }
     track._autoRaf = requestAnimationFrame(step);

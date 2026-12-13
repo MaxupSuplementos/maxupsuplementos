@@ -18,21 +18,28 @@ for (const id of ['precioMinI', 'precioMaxI']) {
 const indumFilter = indumentaria.slice(indumentaria.indexOf('function getFil(){'), indumentaria.indexOf('function buildFiltros(){'));
 const indumContext = {
   PRODS: [
-    { nombre: 'Calza A', genero: 'M', cat: 'calza', marca: 'MAXUP', precio: 10000 },
-    { nombre: 'Calza B', genero: 'M', cat: 'calza', marca: 'MAXUP', precio: 20000 },
-    { nombre: 'Calza C', genero: 'M', cat: 'calza', marca: 'MAXUP', precio: 30000 },
+    { nombre: 'Calza A', genero: 'M', cat: 'calza', marca: 'ACME', precio: 10000 },
+    { nombre: 'Calza B', genero: 'M', cat: 'calza', marca: 'ZETA', precio: 20000 },
+    { nombre: 'Calza C', genero: 'M', cat: 'calza', marca: 'Águila', precio: 30000 },
     { nombre: 'Remera D', genero: 'H', cat: 'remera', marca: 'MAXUP', precio: 20000 },
   ],
-  generoA: 'M', catA: 'all', marcaA: 'all', busqA: '', precioMinI: 20000, precioMaxI: 30000,
+  generoA: 'M', catA: 'all', marcaA: 'all', busqA: '', precioMinI: 20000, precioMaxI: 30000, ordenI: 'default',
 };
 vm.runInNewContext(indumFilter, indumContext);
 assert.deepEqual(Array.from(indumContext.getFil(), p => p.nombre), ['Calza B', 'Calza C']);
+for (const [order, names] of Object.entries({
+  'precio-asc': ['Calza B', 'Calza C'], 'precio-desc': ['Calza C', 'Calza B'],
+  'marca-asc': ['Calza C', 'Calza B'], 'marca-desc': ['Calza B', 'Calza C'],
+})) {
+  indumContext.ordenI = order;
+  assert.deepEqual(Array.from(indumContext.getFil(), p => p.nombre), names, order);
+}
 indumContext.catA = 'remera';
 assert.equal(indumContext.getFil().length, 0, 'precio y categoría se combinan');
 
 const appFilter = app.slice(app.indexOf('function applyFilters(){'), app.indexOf('function onOrdenFilter(val){'));
 const products = [3000, 6000, 8000, 9000].map((price, i) => ({
-  id: `p${i}`, name: `Creatina ${i}`, brand: 'Star', cat: 'creatina', cats: ['creatina'],
+  id: `p${i}`, name: `Creatina ${i}`, brand: i === 1 ? 'Zeta' : 'Águila', cat: 'creatina', cats: ['creatina'],
   price, flavors: [{ name: 'Unidad', stock: 1 }],
 }));
 const elements = {
@@ -63,6 +70,13 @@ assert.equal(totalPaginado, 2, 'la paginación cuenta solo productos dentro del 
 assert.match(elements.productsGrid.innerHTML, /Creatina 1/);
 assert.match(elements.productsGrid.innerHTML, /Creatina 2/);
 assert.doesNotMatch(elements.productsGrid.innerHTML, /Creatina 0/);
+for (const [order, first] of Object.entries({
+  'precio-asc': 1, 'precio-desc': 2, 'marca-asc': 2, 'marca-desc': 1,
+})) {
+  appContext.activeOrden = order;
+  appContext.applyFilters();
+  assert.match(elements.productsGrid.innerHTML, new RegExp(`^<article data-id="p${first}"`), order);
+}
 appContext.activeBrand = 'otra';
 appContext.applyFilters();
 assert.equal(totalPaginado, 0, 'precio y marca se combinan');
