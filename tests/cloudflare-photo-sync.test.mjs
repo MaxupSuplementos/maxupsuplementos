@@ -15,7 +15,7 @@ test('respalda fotos nuevas del catálogo y reintenta las que fallan', async con
   const tried = [];
   let isOnline = false;
 
-  context.mock.method(globalThis, 'fetch', async input => {
+  context.mock.method(globalThis, 'fetch', async (input, options) => {
     const url = new URL(input);
     if (url.hostname === 'catalogo.example') {
       if (url.searchParams.get('accion') === 'catalogo') {
@@ -29,6 +29,7 @@ test('respalda fotos nuevas del catálogo y reintenta las que fallan', async con
         imagenes: [`https://images.weserv.nl/?url=i.ibb.co${retryPhoto}&w=400`],
       }] });
     }
+    assert.equal(options.redirect, 'manual');
     const original = url.searchParams.get('url') || url.href;
     tried.push(original);
     if (!isOnline && original.includes('/otra/')) return new Response('No disponible', { status: 503 });

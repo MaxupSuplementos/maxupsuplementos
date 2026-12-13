@@ -1,7 +1,7 @@
 const IMGBB = 'https://i.ibb.co';
 const PROXY = 'https://images.weserv.nl/';
 const ESTATICAS = 'https://maxup-fotos.maxups24.workers.dev/fotos-estaticas.json';
-const ESTADO = 'sync:v1';
+const ESTADO = 'sync:v2';
 const MAX_BYTES = 1024 * 1024;
 // Dos escrituras de fotos y una de estado cada cinco minutos como máximo.
 const POR_TANDA = 2;
@@ -78,7 +78,7 @@ async function traerFoto(ruta) {
   const miniatura = original.replace(/\.(png|jpe?g|webp)$/i, '.th.$1');
   for (const url of [optimizada(ruta), fotoDelCatalogo(ruta), original, mediana, miniatura]) {
     try {
-      const respuesta = await fetch(url, { redirect: 'error', signal: AbortSignal.timeout(8500) });
+      const respuesta = await fetch(url, { redirect: 'manual', signal: AbortSignal.timeout(8500) });
       const tipo = (respuesta.headers.get('content-type') || '').split(';')[0];
       if (!respuesta.ok || !/^image\/(jpeg|png|webp)$/.test(tipo) ||
           Number(respuesta.headers.get('content-length')) > MAX_BYTES) {
