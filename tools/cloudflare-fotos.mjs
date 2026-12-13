@@ -58,6 +58,11 @@ function optimizada(ruta) {
   return `${PROXY}?url=${encodeURIComponent(IMGBB + ruta)}&w=950&h=950&fit=inside&output=webp&q=85`;
 }
 
+function fotoDelCatalogo(ruta) {
+  const rutaSegura = ruta.replace(/&/g, '%26').replace(/;/g, '%3B');
+  return `${PROXY}?url=i.ibb.co${rutaSegura}&w=400&output=webp&q=82`;
+}
+
 function tipoImagen(bytes) {
   const b = new Uint8Array(bytes, 0, 12);
   if (b[0] === 0xff && b[1] === 0xd8 && b[2] === 0xff) return 'image/jpeg';
@@ -70,7 +75,8 @@ function tipoImagen(bytes) {
 async function traerFoto(ruta) {
   const original = IMGBB + ruta;
   const mediana = original.replace(/\.(png|jpe?g|webp)$/i, '.md.$1');
-  for (const url of [optimizada(ruta), original, mediana]) {
+  const miniatura = original.replace(/\.(png|jpe?g|webp)$/i, '.th.$1');
+  for (const url of [optimizada(ruta), fotoDelCatalogo(ruta), original, mediana, miniatura]) {
     try {
       const respuesta = await fetch(url, { redirect: 'error', signal: AbortSignal.timeout(8500) });
       const tipo = (respuesta.headers.get('content-type') || '').split(';')[0];
@@ -154,7 +160,7 @@ export default {
     if (!copia.value) {
       return new Response(null, {
         status: 302,
-        headers: { 'Location': optimizada(ruta), 'Cache-Control': 'no-store' },
+        headers: { 'Location': fotoDelCatalogo(ruta), 'Cache-Control': 'no-store' },
       });
     }
     return new Response(request.method === 'HEAD' ? null : copia.value, {
