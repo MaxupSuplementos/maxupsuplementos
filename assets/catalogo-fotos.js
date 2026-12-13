@@ -21,20 +21,23 @@
     const map = window.MAXUP_FOTOS_RESPALDADAS;
     if (!map) return value;
     const key = imgbbPath(value);
-    if (!key || !Object.hasOwn(map, key)) return value;
+    if (!key) return value;
+    if (!Object.hasOwn(map, key)) return `${cdn}/respaldo?foto=${encodeURIComponent(key)}`;
     // El fragmento permite recuperar el original y no se envía al servidor.
     return `${cdn}/fotos/${map[key]}#${encodeURIComponent(key)}`;
   }
 
   function esCopia(value) {
-    return typeof value === 'string' && value.startsWith(`${cdn}/fotos/`);
+    return typeof value === 'string' &&
+      (value.startsWith(`${cdn}/fotos/`) || value.startsWith(`${cdn}/respaldo?foto=`));
   }
 
   function origen(value) {
     if (!esCopia(value)) return '';
     try {
       const url = new URL(value);
-      const key = decodeURIComponent(url.hash.slice(1));
+      const key = url.pathname === '/respaldo' ? url.searchParams.get('foto') : decodeURIComponent(url.hash.slice(1));
+      if (!key) return '';
       if (!key.startsWith('/') || key.startsWith('//') || key.includes('\\')) return '';
       return `${originalHost}${key}`;
     } catch (error) {

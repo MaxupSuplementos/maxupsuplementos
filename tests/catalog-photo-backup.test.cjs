@@ -21,7 +21,9 @@ test('prioriza una copia verificada de ImgBB y conserva el destino original', ()
   assert.equal(origen(mirror), original);
   assert.equal(esCopia(mirror), true);
   assert.equal(origen(mirror.replace('%2Fdemo', '%2F%2Fotra-web')), '');
-  assert.equal(elegir('https://i.ibb.co/pendiente/otra.jpg'), 'https://i.ibb.co/pendiente/otra.jpg');
+  const newPhoto = elegir('https://i.ibb.co/pendiente/otra.jpg');
+  assert.equal(newPhoto, 'https://maxup-fotos.maxups24.workers.dev/respaldo?foto=%2Fpendiente%2Fotra.jpg');
+  assert.equal(origen(newPhoto), 'https://i.ibb.co/pendiente/otra.jpg');
   assert.equal(elegir(`https://otra-web.example${imagePath}`), `https://otra-web.example${imagePath}`);
   delete window.MAXUP_FOTOS_RESPALDADAS;
   assert.equal(elegir(original), original);
