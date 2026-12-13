@@ -1,5 +1,5 @@
 // MAXUP Service Worker — Cache & Offline
-const CACHE_NAME = 'maxup-v28-fotos';
+const CACHE_NAME = 'maxup-v29-fotos';
 // OJO: si un asset de esta lista no existe (404), addAll falla y NO se cachea nada.
 // mantenimiento.webp se descarga solo si el mantenimiento se activa.
 const ASSETS = [
@@ -9,7 +9,7 @@ const ASSETS = [
   './styles.css?v=20261116-liquidaciones',
   './app.js?v=20261212-fotos',
   './assets/catalogo-fotos.js?v=20261212-fotos',
-  './assets/catalogo-fotos-mapa.js?v=20261212-fotos',
+  './assets/catalogo-fotos-mapa.js?v=20261212-fotos2',
   './logo.png',
   './logo-transparent.png',
   './favicon.png',

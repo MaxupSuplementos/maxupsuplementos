@@ -89,17 +89,18 @@ async function download(url, timeout) {
   return image.rotate().resize(1400, 1400, { fit: 'inside', withoutEnlargement: true }).webp({ quality: 86 }).toBuffer();
 }
 
-async function savePhoto(key, photo, retry) {
+async function savePhoto(key, photo, attempt) {
   const original = `https://i.ibb.co${key}`;
   const proxy = `https://images.weserv.nl/?url=i.ibb.co${key}&w=400&output=webp&q=82`;
   const preferredProxy = Array.from(photo.urls).find(url => url.startsWith('https://images.weserv.nl/')) || proxy;
-  const sources = retry
-    ? [original, `https://wsrv.nl/?url=${encodeURIComponent(original)}&w=800&output=webp&q=85`]
-    : [preferredProxy, original];
+  const alternate = `https://wsrv.nl/?url=${encodeURIComponent(original)}&w=800&output=webp&q=85`;
+  const medium = original.replace(/\.(png|jpe?g|webp)$/i, '.md.$1');
+  const small = original.replace(/\.(png|jpe?g|webp)$/i, '.th.$1');
+  const sources = [[preferredProxy, original], [original, alternate], [medium, small]][attempt];
   try {
     const bytes = await Promise.any(sources.map((url, index) => (async () => {
       if (index) await new Promise(resolve => setTimeout(resolve, 350));
-      return download(url, retry ? 8500 : 4800);
+      return download(url, attempt ? 9500 : 4800);
     })()));
     const filename = `${createHash('sha256').update(bytes).digest('hex').slice(0, 28)}.webp`;
     await fs.writeFile(path.join(photosDir, filename), bytes);
@@ -127,13 +128,13 @@ async function main() {
   const failures = new Map();
   console.log(`URLs únicas encontradas: ${photos.size}. Ya respaldadas: ${photos.size - queue.length}.`);
 
-  for (const retry of [false, true]) {
+  for (const attempt of [0, 1, 2]) {
     let cursor = 0;
     let processed = 0;
     await Promise.all(Array.from({ length: 10 }, async () => {
       while (cursor < queue.length) {
         const [key, photo] = queue[cursor++];
-        const result = await savePhoto(key, photo, retry);
+        const result = await savePhoto(key, photo, attempt);
         if (result.filename) {
           saved[key] = result.filename;
           failures.delete(key);
@@ -141,7 +142,7 @@ async function main() {
           failures.set(key, { foto: `https://i.ibb.co${key}`, productos: [...photo.items], detalle: result.reason });
         }
         if (++processed % 30 === 0 || processed === queue.length) {
-          console.log(`${retry ? 'Segundo intento' : 'Primer intento'}: ${processed}/${queue.length}, ${Object.keys(saved).length} verificadas.`);
+          console.log(`Intento ${attempt + 1}: ${processed}/${queue.length}, ${Object.keys(saved).length} verificadas.`);
         }
       }
     }));
