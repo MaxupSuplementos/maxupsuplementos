@@ -3406,12 +3406,21 @@ function getFallbackImg(cat){
   return 'logo.png';
 }
 
-// Si el optimizador de imágenes falla en una red móvil, reintentar una vez
-// contra la URL original del Sheets. Solo después usar el logo de MAXUP.
+function fotoCatalogoProducto(url){
+  return typeof MAXUP_FOTOS === 'object' ? MAXUP_FOTOS.elegir(url) : url;
+}
+
+// Si falla la copia o el optimizador, reintentar contra la URL original.
 function recuperarImagenProducto(img){
   if (!img) return;
   var actual = img.currentSrc || img.src || '';
   if (img.dataset.originalIntentado !== '1') {
+    var respaldo = typeof MAXUP_FOTOS === 'object' ? MAXUP_FOTOS.origen(actual) : '';
+    if (respaldo) {
+      img.dataset.originalIntentado = '1';
+      img.src = respaldo;
+      return;
+    }
     try {
       var url = new URL(actual, location.href);
       if (url.hostname === 'images.weserv.nl') {
@@ -3467,7 +3476,7 @@ function buildCard(p, cardIndex){
   const slidesHtml = imgList.length
     ? imgList.map((src,i) => `
       <div class="gallery-slide">
-        <img src="${src}" alt="${p.name}" data-product-img="1" loading="${i===0 && cardIndex<4?'eager':'lazy'}" fetchpriority="${i===0 && cardIndex<4?'high':'low'}" decoding="async" onerror="recuperarImagenProducto(this)" style="background:#1a1a2e">
+        <img src="${fotoCatalogoProducto(src)}" alt="${p.name}" data-product-img="1" loading="${i===0 && cardIndex<4?'eager':'lazy'}" fetchpriority="${i===0 && cardIndex<4?'high':'low'}" decoding="async" onerror="recuperarImagenProducto(this)" style="background:#1a1a2e">
       </div>`).join('')
     : `<div class="gallery-slide"><span class="prod-emoji">${p.emoji}</span></div>`;
 
@@ -3986,13 +3995,13 @@ function onFlavorChange(sel, pid){
     const galleryEl = document.querySelector(`#gal-${pid} .gallery-slides`);
     if (galleryEl) {
       const firstImg = galleryEl.querySelector('img');
-      if (firstImg) firstImg.src = p.imgs[sel.value];
+      if (firstImg) firstImg.src = fotoCatalogoProducto(p.imgs[sel.value]);
     }
     // También actualizar img principal
     const mainImg = document.querySelector(`#gal-${pid}`);
     if (mainImg) {
       const imgs = mainImg.querySelectorAll('img');
-      if (imgs.length > 0) imgs[0].src = p.imgs[sel.value];
+      if (imgs.length > 0) imgs[0].src = fotoCatalogoProducto(p.imgs[sel.value]);
     }
   }
 
@@ -4226,7 +4235,7 @@ function renderCart(){
     const placeholder = SVG_PLACEHOLDERS[getProduct(item.pid)?.cat] || SVG_PLACEHOLDERS['proteina'];
     el.innerHTML=`
       <div class="ci-thumb">
-        <img src="${item.img || placeholder}" 
+        <img src="${fotoCatalogoProducto(item.img || placeholder)}"
              onerror="this.onerror=null;this.src='${placeholder}'"
              alt="${item.name}">
       </div>
@@ -5118,6 +5127,7 @@ function _generarSchemaProductos(){
 function _optimizarImgUrl(u, w) {
   u = String(u || '').trim();
   if (!u) return '';
+  if (typeof MAXUP_FOTOS === 'object' && MAXUP_FOTOS.esCopia(u)) return u;
   if (u.indexOf('http') !== 0) return u;                // locales / data: / svg → no tocar
   if (u.indexOf('images.weserv.nl') >= 0) return u;     // ya está optimizada
   return 'https://images.weserv.nl/?url=' + encodeURIComponent(u.replace(/^https?:\/\//, '')) + '&w=' + (w || 800) + '&output=webp&q=82';
@@ -5630,7 +5640,7 @@ function openImgModal(src, name){
   const ov = document.createElement('div');
   ov.id = 'imgModalOv';
   ov.style.cssText = 'position:fixed;inset:0;z-index:900;background:rgba(0,0,0,.92);display:flex;align-items:center;justify-content:center;cursor:zoom-out;padding:20px';
-  ov.innerHTML = `<img src="${src}" alt="${name}" onerror="recuperarImagenProducto(this)" style="max-width:92%;max-height:92vh;object-fit:contain;border-radius:10px;box-shadow:0 0 60px rgba(0,200,255,.2)">
+  ov.innerHTML = `<img src="${fotoCatalogoProducto(src)}" alt="${name}" onerror="recuperarImagenProducto(this)" style="max-width:92%;max-height:92vh;object-fit:contain;border-radius:10px;box-shadow:0 0 60px rgba(0,200,255,.2)">
     <button onclick="document.getElementById('imgModalOv').remove()" style="position:absolute;top:16px;right:16px;background:rgba(0,0,0,.6);border:1px solid rgba(255,255,255,.2);color:#fff;width:38px;height:38px;border-radius:50%;font-size:1.1rem;cursor:pointer">✕</button>`;
   ov.onclick = e => { if(e.target===ov) ov.remove(); };
   document.body.appendChild(ov);
@@ -5710,7 +5720,7 @@ function openProdModal(pid) {
   if (_imgWrap && _imgList.length > 1) {
     var _gid = 'galmodal-' + pid;
     var _slides = _imgList.map(function(src,i){
-      return '<div class="gallery-slide"><img src="'+src+'" alt="'+(p.name||'')+'" loading="'+(i===0?'eager':'lazy')+'" decoding="async" onerror="recuperarImagenProducto(this)" style="background:#1a1a2e"></div>';
+      return '<div class="gallery-slide"><img src="'+fotoCatalogoProducto(src)+'" alt="'+(p.name||'')+'" loading="'+(i===0?'eager':'lazy')+'" decoding="async" onerror="recuperarImagenProducto(this)" style="background:#1a1a2e"></div>';
     }).join('');
     var _dots = _imgList.map(function(_d,i){ return '<button class="gal-dot'+(i===0?' active':'')+'" onclick="galGo(\''+_gid+'\','+i+',event)"></button>'; }).join('');
     _imgWrap.innerHTML =
@@ -5721,7 +5731,7 @@ function openProdModal(pid) {
       + '<div class="gal-counter show" id="'+_gid+'-counter">1 / '+_imgList.length+'</div>';
   } else if (_imgWrap) {
     _imgWrap.innerHTML = '<img id="modalImg" src="" alt="" onerror="recuperarImagenProducto(this)">';
-    document.getElementById('modalImg').src = (_imgList[0] || p.img || getFallbackImg(p.cat));
+    document.getElementById('modalImg').src = fotoCatalogoProducto(_imgList[0] || p.img || getFallbackImg(p.cat));
   }
   document.getElementById('modalMarca').textContent = p.brand || '';
   document.getElementById('modalNombre').textContent = p.name || '';
@@ -5790,7 +5800,7 @@ function updateModalFlavor() {
   const p = getProduct(modalPid);
   var _mi = document.getElementById('modalImg');
   if (p && p.imgs && p.imgs[sel.value] && _mi) {
-    _mi.src = p.imgs[sel.value];
+    _mi.src = fotoCatalogoProducto(p.imgs[sel.value]);
   }
 }
 
@@ -8629,7 +8639,7 @@ function renderNuevosIngresos(){
     // p.imgs es un mapa sabor→imagen (objeto), no un array: usar p.img o la primera del mapa
     var imgSrc = p.img || (p.imgs ? (Object.values(p.imgs)[0] || '') : '');
     return '<div class="nuevos-card" onclick="openProdModal(\''+p.id+'\')">'
-      + (imgSrc ? '<img src="'+imgSrc+'" alt="'+p.name+'" loading="lazy" onerror="recuperarImagenProducto(this)" style="background:#1a1a2e">' : '<div style="aspect-ratio:1;display:flex;align-items:center;justify-content:center;font-size:2.5rem;background:#111">'+p.emoji+'</div>')
+      + (imgSrc ? '<img src="'+fotoCatalogoProducto(imgSrc)+'" alt="'+p.name+'" loading="lazy" onerror="recuperarImagenProducto(this)" style="background:#1a1a2e">' : '<div style="aspect-ratio:1;display:flex;align-items:center;justify-content:center;font-size:2.5rem;background:#111">'+p.emoji+'</div>')
       + '<div class="nuevos-card-body">'
       + '<div class="nuevos-card-brand">'+p.brand+'</div>'
       + '<div class="nuevos-card-name">'+p.name+'</div>'

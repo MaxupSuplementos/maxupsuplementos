@@ -384,6 +384,8 @@ body{background:var(--bg);color:var(--white);font-family:"DM Sans",sans-serif;mi
   </div>
 </div>
 
+<script src="assets/catalogo-fotos-mapa.js?v=20261212-fotos"></script>
+<script src="assets/catalogo-fotos.js?v=20261212-fotos"></script>
 <script>
 if('scrollRestoration' in history)history.scrollRestoration='manual';
 window.scrollTo(0,0);
@@ -406,6 +408,10 @@ function cdot(c){
 
 function proxyImg(url){
   if(!url)return '';
+  if(typeof MAXUP_FOTOS==='object'){
+    var respaldo=MAXUP_FOTOS.elegir(url);
+    if(respaldo!==url||MAXUP_FOTOS.esCopia(url))return respaldo;
+  }
   if(url.indexOf('weserv.nl')!==-1)return url;
   var clean=url.replace('https://','').replace('http://','');
   return 'https://images.weserv.nl/?url='+clean+'&w=400&output=webp&q=82';
@@ -415,6 +421,8 @@ function proxyImg(url){
 // foto original. Así una caída de images.weserv.nl no rompe el catálogo.
 function originalImgI(url){
   if(!url)return '';
+  var respaldo=typeof MAXUP_FOTOS==='object'?MAXUP_FOTOS.origen(url):'';
+  if(respaldo)return respaldo;
   try{
     var parsed=new URL(url,location.href);
     if(parsed.hostname==='images.weserv.nl'){
@@ -905,7 +913,7 @@ function renderCartI(){
   cartI.forEach(function(item){
     var el=document.createElement('div');el.className='cart-item-i';
     var k=item.key.replace(/'/g,"\\'");
-    el.innerHTML='<div class="ci-thumb-i">'+(item.img?'<img src="'+item.img+'" alt="'+item.nombre+'" onerror="recuperarImagenI(this)">':'<span style="font-size:1.5rem;display:flex;align-items:center;justify-content:center;height:100%">👗</span>')+'</div>'
+    el.innerHTML='<div class="ci-thumb-i">'+(item.img?'<img src="'+proxyImg(item.img)+'" alt="'+item.nombre+'" onerror="recuperarImagenI(this)">':'<span style="font-size:1.5rem;display:flex;align-items:center;justify-content:center;height:100%">👗</span>')+'</div>'
       +'<div class="ci-info-i">'
       +'<div class="ci-name-i">'+item.nombre+'</div>'
       +'<div class="ci-detail-i">'+(item.marca?item.marca+' · ':'')+item.talle+(item.color?' · '+item.color:'')+'</div>'
