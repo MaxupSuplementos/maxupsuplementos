@@ -1,42 +1,42 @@
 {
-  "fecha": "2026-12-14",
-  "generado": "2026-12-14T04:34:21.929Z",
+  "fecha": "2026-12-15",
+  "generado": "2026-12-15T09:59:25.308Z",
   "cantidad": 5,
   "items": [
     {
       "orden": 1,
       "tipo": "suplemento",
-      "titulo": "Kit 5 bandas circulares tipo cinta latex c/funda",
+      "titulo": "Vegetal Protein Isolate 2Lb - Neutro",
       "file": "generated/daily/current/01.jpg",
-      "caption": "Kit 5 bandas circulares tipo cinta latex c/funda\n\nMAXUP Suplementos\n🛒 Mirá precios, stock y productos:\nhttps://maxupsuplementos.com.ar/"
+      "caption": "Vegetal Protein Isolate 2Lb - Neutro\n\nMAXUP Suplementos\n🛒 Mirá precios, stock y productos:\nhttps://maxupsuplementos.com.ar/"
     },
     {
       "orden": 2,
       "tipo": "suplemento",
-      "titulo": "Whey Protein Classic 2lb - Chocolate",
+      "titulo": "Ejercitador de Mandibula",
       "file": "generated/daily/current/02.jpg",
-      "caption": "Whey Protein Classic 2lb - Chocolate\n\nMAXUP Suplementos\n🛒 Mirá precios, stock y productos:\nhttps://maxupsuplementos.com.ar/"
+      "caption": "Ejercitador de Mandibula\n\nMAXUP Suplementos\n🛒 Mirá precios, stock y productos:\nhttps://maxupsuplementos.com.ar/"
     },
     {
       "orden": 3,
       "tipo": "suplemento",
-      "titulo": "Enaccion Multivitaminico 30Cap",
+      "titulo": "Cla 1000 90cap",
       "file": "generated/daily/current/03.jpg",
-      "caption": "Enaccion Multivitaminico 30Cap\n\nMAXUP Suplementos\n🛒 Mirá precios, stock y productos:\nhttps://maxupsuplementos.com.ar/"
+      "caption": "Cla 1000 90cap\n\nMAXUP Suplementos\n🛒 Mirá precios, stock y productos:\nhttps://maxupsuplementos.com.ar/"
     },
     {
       "orden": 4,
       "tipo": "suplemento",
-      "titulo": "Colageno Sport X 330 Grs - Naranja",
+      "titulo": "Glicinato de Magnesio 60cap",
       "file": "generated/daily/current/04.jpg",
-      "caption": "Colageno Sport X 330 Grs - Naranja\n\nMAXUP Suplementos\n🛒 Mirá precios, stock y productos:\nhttps://maxupsuplementos.com.ar/"
+      "caption": "Glicinato de Magnesio 60cap\n\nMAXUP Suplementos\n🛒 Mirá precios, stock y productos:\nhttps://maxupsuplementos.com.ar/"
     },
     {
       "orden": 5,
       "tipo": "indumentaria",
-      "titulo": "SIN MANGAS Alas",
+      "titulo": "Conjunto",
       "file": "generated/daily/current/05.jpg",
-      "caption": "SIN MANGAS Alas\n\nMAXUP Suplementos\n🛒 Mirá precios, stock y productos:\nhttps://maxupsuplementos.com.ar/"
+      "caption": "Conjunto\n\nMAXUP Suplementos\n🛒 Mirá precios, stock y productos:\nhttps://maxupsuplementos.com.ar/"
     }
   ]
 }
