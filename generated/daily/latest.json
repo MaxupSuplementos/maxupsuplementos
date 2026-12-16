@@ -1,42 +1,42 @@
 {
-  "fecha": "2026-12-15",
-  "generado": "2026-12-15T10:58:38.589Z",
+  "fecha": "2026-12-16",
+  "generado": "2026-12-16T05:53:11.828Z",
   "cantidad": 5,
   "items": [
     {
       "orden": 1,
       "tipo": "suplemento",
-      "titulo": "Vegetal Protein Isolate 2Lb - Neutro",
+      "titulo": "Creatina Monodosis caja x 15 sobres",
       "file": "generated/daily/current/01.jpg",
-      "caption": "Vegetal Protein Isolate 2Lb - Neutro\n\nMAXUP Suplementos\n🛒 Mirá precios, stock y productos:\nhttps://maxupsuplementos.com.ar/"
+      "caption": "Creatina Monodosis caja x 15 sobres\n\nMAXUP Suplementos\n🛒 Mirá precios, stock y productos:\nhttps://maxupsuplementos.com.ar/"
     },
     {
       "orden": 2,
       "tipo": "suplemento",
-      "titulo": "Ejercitador de Mandibula",
+      "titulo": "Bisglicinato de Magnesio 60Comp",
       "file": "generated/daily/current/02.jpg",
-      "caption": "Ejercitador de Mandibula\n\nMAXUP Suplementos\n🛒 Mirá precios, stock y productos:\nhttps://maxupsuplementos.com.ar/"
+      "caption": "Bisglicinato de Magnesio 60Comp\n\nMAXUP Suplementos\n🛒 Mirá precios, stock y productos:\nhttps://maxupsuplementos.com.ar/"
     },
     {
       "orden": 3,
       "tipo": "suplemento",
-      "titulo": "Cla 1000 90cap",
+      "titulo": "Resveratrol By Pampita",
       "file": "generated/daily/current/03.jpg",
-      "caption": "Cla 1000 90cap\n\nMAXUP Suplementos\n🛒 Mirá precios, stock y productos:\nhttps://maxupsuplementos.com.ar/"
+      "caption": "Resveratrol By Pampita\n\nMAXUP Suplementos\n🛒 Mirá precios, stock y productos:\nhttps://maxupsuplementos.com.ar/"
     },
     {
       "orden": 4,
       "tipo": "suplemento",
-      "titulo": "Glicinato de Magnesio 60cap",
+      "titulo": "Barra Proteica 50Gr - Blanco",
       "file": "generated/daily/current/04.jpg",
-      "caption": "Glicinato de Magnesio 60cap\n\nMAXUP Suplementos\n🛒 Mirá precios, stock y productos:\nhttps://maxupsuplementos.com.ar/"
+      "caption": "Barra Proteica 50Gr - Blanco\n\nMAXUP Suplementos\n🛒 Mirá precios, stock y productos:\nhttps://maxupsuplementos.com.ar/"
     },
     {
       "orden": 5,
       "tipo": "indumentaria",
-      "titulo": "Conjunto",
+      "titulo": "REMERA animal",
       "file": "generated/daily/current/05.jpg",
-      "caption": "Conjunto\n\nMAXUP Suplementos\n🛒 Mirá precios, stock y productos:\nhttps://maxupsuplementos.com.ar/"
+      "caption": "REMERA animal\n\nMAXUP Suplementos\n🛒 Mirá precios, stock y productos:\nhttps://maxupsuplementos.com.ar/"
     }
   ]
 }
