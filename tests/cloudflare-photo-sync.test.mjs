@@ -68,3 +68,65 @@ test('respalda fotos nuevas del catálogo y reintenta las que fallan', async con
     ultimaRevision: new Date(now + 15 * 60 * 1000).toISOString(), automaticas: 2, pendientes: 0,
   });
 });
+
+test('respalda fotos públicas de Cloudinary con una clave propia y conserva el enlace de entrega', async context => {
+  const storage = new Map();
+  const cdn = 'https://maxup-fotos.maxups24.workers.dev';
+  const respaldo = key => new Request(`${cdn}/respaldo?foto=${encodeURIComponent(key)}`);
+  const cloudinary = 'https://res.cloudinary.com';
+  const path = '/maxup-fotos/image/upload/v123/ropa/prenda.png';
+  const original = cloudinary + path;
+  const fetchPath = '/maxup-fotos/image/fetch/https://otro.example/ropa.png';
+  const privatePath = '/maxup-fotos/image/private/v123/ropa.png';
+  const mediaRequests = [];
+  const bytes = new Uint8Array(2048);
+  bytes.set([0x89, 0x50, 0x4e, 0x47]);
+
+  context.mock.method(globalThis, 'fetch', async (input, options) => {
+    const url = new URL(input);
+    if (url.hostname === 'catalogo.example') {
+      if (url.searchParams.get('accion') === 'catalogo') {
+        return Response.json({ productos: [{ imagenes: [
+          cloudinary + fetchPath,
+          cloudinary + privatePath,
+          'https://res.cloudinary.com.otro.example' + path,
+          'https://cuenta@res.cloudinary.com' + path,
+          `https://images.weserv.nl/?url=${encodeURIComponent(original)}`,
+        ] }] });
+      }
+      return Response.json({ prendas: [{ img: original + '?_a=metadata' }] });
+    }
+    assert.equal(options.redirect, 'manual');
+    mediaRequests.push(url.searchParams.get('url') || url.href);
+    if (url.hostname === 'images.weserv.nl') return new Response('No disponible', { status: 503 });
+    return new Response(bytes, { headers: { 'Content-Type': 'image/png' } });
+  });
+
+  const env = {
+    CATALOGO_API: 'https://catalogo.example/exec',
+    ASSETS: { fetch: async () => Response.json({}) },
+    FOTOS: {
+      get: async () => null,
+      put: async (key, value, { metadata } = {}) => storage.set(key, { value, metadata }),
+      getWithMetadata: async key => storage.get(key) || { value: null, metadata: null },
+    },
+  };
+
+  const key = 'cloudinary:' + path;
+  const sinRespaldo = await worker.fetch(respaldo(key), env);
+  assert.equal(sinRespaldo.status, 302);
+  assert.equal(sinRespaldo.headers.get('Location'), original);
+  assert.equal((await worker.fetch(respaldo('cloudinary:' + fetchPath), env)).status, 400);
+  assert.equal((await worker.fetch(respaldo('cloudinary:' + privatePath), env)).status, 400);
+  assert.deepEqual(mediaRequests, []);
+
+  await worker.scheduled({ scheduledTime: Date.UTC(2026, 11, 17, 15) }, env);
+  assert.deepEqual(mediaRequests, [original, original]);
+  assert.ok(storage.has('img:' + key));
+  assert.equal(storage.has('img:' + path), false);
+
+  const guardada = await worker.fetch(respaldo(key), env);
+  assert.equal(guardada.status, 200);
+  assert.equal(guardada.headers.get('Content-Type'), 'image/png');
+  assert.deepEqual(new Uint8Array(await guardada.arrayBuffer()), bytes);
+});

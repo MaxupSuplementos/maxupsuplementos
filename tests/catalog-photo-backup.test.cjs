@@ -28,3 +28,29 @@ test('prioriza una copia verificada de ImgBB y conserva el destino original', ()
   delete window.MAXUP_FOTOS_RESPALDADAS;
   assert.equal(elegir(original), original);
 });
+
+test('usa el respaldo de Cloudinary solo para fotos públicas de entrega directa', () => {
+  const cdn = 'https://maxup-fotos.maxups24.workers.dev';
+  const cloudinary = 'https://res.cloudinary.com';
+  const path = '/maxup-fotos/image/upload/c_limit,w_900/v123/ropa/prenda.jpg';
+  const original = cloudinary + path;
+  const window = { MAXUP_FOTOS_RESPALDADAS: {} };
+  vm.runInNewContext(source, { window, URL });
+  const { elegir, origen, esCopia } = window.MAXUP_FOTOS;
+
+  const respaldo = `${cdn}/respaldo?foto=${encodeURIComponent('cloudinary:' + path)}`;
+  assert.equal(elegir(original + '?_a=metadata'), respaldo);
+  assert.equal(elegir(`https://images.weserv.nl/?url=${encodeURIComponent(original)}`), respaldo);
+  assert.equal(origen(respaldo), original);
+  assert.equal(esCopia(respaldo), true);
+
+  for (const enlace of [
+    `${cloudinary}/maxup-fotos/image/fetch/https://otro.example/imagen.jpg`,
+    `${cloudinary}/maxup-fotos/image/private/v123/prenda.jpg`,
+    `${cloudinary}/maxup-fotos/video/upload/v123/prenda.mp4`,
+    `https://res.cloudinary.com.otro.example${path}`,
+    `https://cuenta@res.cloudinary.com${path}`,
+    `http://res.cloudinary.com${path}`,
+  ]) assert.equal(elegir(enlace), enlace);
+  assert.equal(origen(`${cdn}/respaldo?foto=${encodeURIComponent('cloudinary:/maxup/image/fetch/https://otro.example/a.jpg')}`), '');
+});

@@ -1,4 +1,6 @@
 const IMGBB = 'https://i.ibb.co';
+const CLOUDINARY = 'https://res.cloudinary.com';
+const PREFIJO_CLOUDINARY = 'cloudinary:';
 const PROXY = 'https://images.weserv.nl/';
 const ESTATICAS = 'https://maxup-fotos.maxups24.workers.dev/fotos-estaticas.json';
 const ESTADO = 'sync:v2';
@@ -7,21 +9,33 @@ const MAX_BYTES = 1024 * 1024;
 const POR_TANDA = 2;
 const REINTENTAR_EN_MS = 15 * 60 * 1000;
 
-function rutaValida(ruta) {
-  return typeof ruta === 'string' && ruta.length < 470 &&
-    /^\/[A-Za-z0-9_-]+\/[\x21-\x7e]+$/.test(ruta) && !/[?#\\]/.test(ruta) &&
-    new URL(IMGBB + ruta).pathname === ruta;
+function originalDeClave(clave) {
+  if (typeof clave !== 'string' || clave.length >= 470) return '';
+  const esCloudinary = clave.startsWith(PREFIJO_CLOUDINARY);
+  const ruta = esCloudinary ? clave.slice(PREFIJO_CLOUDINARY.length) : clave;
+  const patron = esCloudinary
+    ? /^\/[A-Za-z0-9_-]+\/image\/upload\/[\x21-\x7e]+$/
+    : /^\/[A-Za-z0-9_-]+\/[\x21-\x7e]+$/;
+  if (!patron.test(ruta) || /[?#\\]/.test(ruta)) return '';
+  const original = (esCloudinary ? CLOUDINARY : IMGBB) + ruta;
+  return new URL(original).pathname === ruta ? original : '';
 }
 
-function rutaOriginal(valor) {
-  if (typeof valor !== 'string' || !valor.includes('i.ibb.co/')) return '';
+function claveOriginal(valor) {
+  if (typeof valor !== 'string' || !/i\.ibb\.co|res\.cloudinary\.com/i.test(valor)) return '';
   try {
     let url = new URL(valor.trim());
     if (url.hostname === 'images.weserv.nl' || url.hostname === 'wsrv.nl') {
       const original = url.searchParams.get('url') || '';
       url = new URL(/^https?:\/\//i.test(original) ? original : `https://${original}`);
     }
-    return url.origin === IMGBB && rutaValida(url.pathname) ? url.pathname : '';
+    if (url.username || url.password) return '';
+    if (url.origin === IMGBB && originalDeClave(url.pathname)) return url.pathname;
+    if (url.origin === CLOUDINARY) {
+      const clave = PREFIJO_CLOUDINARY + url.pathname;
+      if (originalDeClave(clave)) return clave;
+    }
+    return '';
   } catch {
     return '';
   }
@@ -46,16 +60,16 @@ function fotosDe(productos) {
     for (const valor of valores) {
       if (typeof valor !== 'string') continue;
       for (const enlace of valor.split(/[\r\n;]+/)) {
-        const ruta = rutaOriginal(enlace);
-        if (ruta) fotos.add(ruta);
+        const clave = claveOriginal(enlace);
+        if (clave) fotos.add(clave);
       }
     }
   }
   return fotos;
 }
 
-function optimizada(ruta) {
-  return `${PROXY}?url=${encodeURIComponent(IMGBB + ruta)}&w=950&h=950&fit=inside&output=webp&q=85`;
+function optimizada(original) {
+  return `${PROXY}?url=${encodeURIComponent(original)}&w=950&h=950&fit=inside&output=webp&q=85`;
 }
 
 function fotoDelCatalogo(ruta) {
@@ -72,11 +86,16 @@ function tipoImagen(bytes) {
   return '';
 }
 
-async function traerFoto(ruta) {
-  const original = IMGBB + ruta;
-  const mediana = original.replace(/\.(png|jpe?g|webp)$/i, '.md.$1');
-  const miniatura = original.replace(/\.(png|jpe?g|webp)$/i, '.th.$1');
-  for (const url of [optimizada(ruta), fotoDelCatalogo(ruta), original, mediana, miniatura]) {
+async function traerFoto(clave) {
+  const original = originalDeClave(clave);
+  const fuentes = [optimizada(original), original];
+  if (!clave.startsWith(PREFIJO_CLOUDINARY)) {
+    const mediana = original.replace(/\.(png|jpe?g|webp)$/i, '.md.$1');
+    const miniatura = original.replace(/\.(png|jpe?g|webp)$/i, '.th.$1');
+    fuentes.splice(1, 0, fotoDelCatalogo(clave));
+    fuentes.push(mediana, miniatura);
+  }
+  for (const url of fuentes) {
     try {
       const respuesta = await fetch(url, { redirect: 'manual', signal: AbortSignal.timeout(8500) });
       const tipo = (respuesta.headers.get('content-type') || '').split(';')[0];
@@ -154,13 +173,17 @@ export default {
     }
     if (url.pathname !== '/respaldo') return env.ASSETS.fetch(request);
     if (request.method !== 'GET' && request.method !== 'HEAD') return new Response(null, { status: 405 });
-    const ruta = url.searchParams.get('foto');
-    if (!rutaValida(ruta)) return new Response(null, { status: 400 });
-    const copia = await env.FOTOS.getWithMetadata('img:' + ruta, { type: 'stream', cacheTtl: 60 });
+    const clave = url.searchParams.get('foto');
+    const original = originalDeClave(clave);
+    if (!original) return new Response(null, { status: 400 });
+    const copia = await env.FOTOS.getWithMetadata('img:' + clave, { type: 'stream', cacheTtl: 60 });
     if (!copia.value) {
       return new Response(null, {
         status: 302,
-        headers: { 'Location': fotoDelCatalogo(ruta), 'Cache-Control': 'no-store' },
+        headers: {
+          'Location': clave.startsWith(PREFIJO_CLOUDINARY) ? original : fotoDelCatalogo(clave),
+          'Cache-Control': 'no-store',
+        },
       });
     }
     return new Response(request.method === 'HEAD' ? null : copia.value, {
