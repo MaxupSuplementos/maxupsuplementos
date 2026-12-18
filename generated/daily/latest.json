@@ -1,42 +1,42 @@
 {
-  "fecha": "2026-12-17",
-  "generado": "2026-12-17T18:37:44.128Z",
+  "fecha": "2026-12-18",
+  "generado": "2026-12-18T17:40:56.630Z",
   "cantidad": 5,
   "items": [
     {
       "orden": 1,
       "tipo": "suplemento",
-      "titulo": "NAD+ Resveratrol x30cap",
+      "titulo": "Collagen Plus Limon X 360 Grs",
       "file": "generated/daily/current/01.jpg",
-      "caption": "NAD+ Resveratrol x30cap\n\nMAXUP Suplementos\n🛒 Mirá precios, stock y productos:\nhttps://maxupsuplementos.com.ar/"
+      "caption": "Collagen Plus Limon X 360 Grs\n\nMAXUP Suplementos\n🛒 Mirá precios, stock y productos:\nhttps://maxupsuplementos.com.ar/"
     },
     {
       "orden": 2,
       "tipo": "suplemento",
-      "titulo": "Colageno Hidrolizado 200Gr Pote",
+      "titulo": "Bcaa Pro 120Cap",
       "file": "generated/daily/current/02.jpg",
-      "caption": "Colageno Hidrolizado 200Gr Pote\n\nMAXUP Suplementos\n🛒 Mirá precios, stock y productos:\nhttps://maxupsuplementos.com.ar/"
+      "caption": "Bcaa Pro 120Cap\n\nMAXUP Suplementos\n🛒 Mirá precios, stock y productos:\nhttps://maxupsuplementos.com.ar/"
     },
     {
       "orden": 3,
       "tipo": "suplemento",
-      "titulo": "Maltodextrina Fructosa - Neutro",
+      "titulo": "Zma X60 Cap",
       "file": "generated/daily/current/03.jpg",
-      "caption": "Maltodextrina Fructosa - Neutro\n\nMAXUP Suplementos\n🛒 Mirá precios, stock y productos:\nhttps://maxupsuplementos.com.ar/"
+      "caption": "Zma X60 Cap\n\nMAXUP Suplementos\n🛒 Mirá precios, stock y productos:\nhttps://maxupsuplementos.com.ar/"
     },
     {
       "orden": 4,
       "tipo": "suplemento",
-      "titulo": "Vegetal Protein Isolate 2Lb - Neutro",
+      "titulo": "Whey Advanced 1Kg - Frutilla",
       "file": "generated/daily/current/04.jpg",
-      "caption": "Vegetal Protein Isolate 2Lb - Neutro\n\nMAXUP Suplementos\n🛒 Mirá precios, stock y productos:\nhttps://maxupsuplementos.com.ar/"
+      "caption": "Whey Advanced 1Kg - Frutilla\n\nMAXUP Suplementos\n🛒 Mirá precios, stock y productos:\nhttps://maxupsuplementos.com.ar/"
     },
     {
       "orden": 5,
       "tipo": "indumentaria",
-      "titulo": "Catsuit Largo Oxford",
+      "titulo": "CLASICA No Pain No Gain",
       "file": "generated/daily/current/05.jpg",
-      "caption": "Catsuit Largo Oxford\n\nMAXUP Suplementos\n🛒 Mirá precios, stock y productos:\nhttps://maxupsuplementos.com.ar/"
+      "caption": "CLASICA No Pain No Gain\n\nMAXUP Suplementos\n🛒 Mirá precios, stock y productos:\nhttps://maxupsuplementos.com.ar/"
     }
   ]
 }
