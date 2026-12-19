@@ -1,42 +1,42 @@
 {
-  "fecha": "2026-12-18",
-  "generado": "2026-12-18T18:21:04.217Z",
+  "fecha": "2026-12-19",
+  "generado": "2026-12-19T16:56:16.872Z",
   "cantidad": 5,
   "items": [
     {
       "orden": 1,
       "tipo": "suplemento",
-      "titulo": "Collagen Plus Limon X 360 Grs",
+      "titulo": "Ejercitador de dedos tension alta",
       "file": "generated/daily/current/01.jpg",
-      "caption": "Collagen Plus Limon X 360 Grs\n\nMAXUP Suplementos\n🛒 Mirá precios, stock y productos:\nhttps://maxupsuplementos.com.ar/"
+      "caption": "Ejercitador de dedos tension alta\n\nMAXUP Suplementos\n🛒 Mirá precios, stock y productos:\nhttps://maxupsuplementos.com.ar/"
     },
     {
       "orden": 2,
       "tipo": "suplemento",
-      "titulo": "Bcaa Pro 120Cap",
+      "titulo": "Colageno Sport X 330 Grs - Frutilla",
       "file": "generated/daily/current/02.jpg",
-      "caption": "Bcaa Pro 120Cap\n\nMAXUP Suplementos\n🛒 Mirá precios, stock y productos:\nhttps://maxupsuplementos.com.ar/"
+      "caption": "Colageno Sport X 330 Grs - Frutilla\n\nMAXUP Suplementos\n🛒 Mirá precios, stock y productos:\nhttps://maxupsuplementos.com.ar/"
     },
     {
       "orden": 3,
       "tipo": "suplemento",
-      "titulo": "Zma X60 Cap",
+      "titulo": "Platinum Whey Protein X 2 Lb Pote - Vainilla",
       "file": "generated/daily/current/03.jpg",
-      "caption": "Zma X60 Cap\n\nMAXUP Suplementos\n🛒 Mirá precios, stock y productos:\nhttps://maxupsuplementos.com.ar/"
+      "caption": "Platinum Whey Protein X 2 Lb Pote - Vainilla\n\nMAXUP Suplementos\n🛒 Mirá precios, stock y productos:\nhttps://maxupsuplementos.com.ar/"
     },
     {
       "orden": 4,
       "tipo": "suplemento",
-      "titulo": "Whey Advanced 1Kg - Frutilla",
+      "titulo": "Energy Gel 42g - Limon",
       "file": "generated/daily/current/04.jpg",
-      "caption": "Whey Advanced 1Kg - Frutilla\n\nMAXUP Suplementos\n🛒 Mirá precios, stock y productos:\nhttps://maxupsuplementos.com.ar/"
+      "caption": "Energy Gel 42g - Limon\n\nMAXUP Suplementos\n🛒 Mirá precios, stock y productos:\nhttps://maxupsuplementos.com.ar/"
     },
     {
       "orden": 5,
       "tipo": "indumentaria",
-      "titulo": "CLASICA No Pain No Gain",
+      "titulo": "ABIERTA Universal",
       "file": "generated/daily/current/05.jpg",
-      "caption": "CLASICA No Pain No Gain\n\nMAXUP Suplementos\n🛒 Mirá precios, stock y productos:\nhttps://maxupsuplementos.com.ar/"
+      "caption": "ABIERTA Universal\n\nMAXUP Suplementos\n🛒 Mirá precios, stock y productos:\nhttps://maxupsuplementos.com.ar/"
     }
   ]
 }
