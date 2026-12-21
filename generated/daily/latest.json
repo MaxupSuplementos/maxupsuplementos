@@ -1,42 +1,42 @@
 {
-  "fecha": "2026-12-19",
-  "generado": "2026-12-19T16:56:16.872Z",
+  "fecha": "2026-12-21",
+  "generado": "2026-12-21T21:00:44.629Z",
   "cantidad": 5,
   "items": [
     {
       "orden": 1,
       "tipo": "suplemento",
-      "titulo": "Ejercitador de dedos tension alta",
+      "titulo": "Bidon 1,5L Maxup",
       "file": "generated/daily/current/01.jpg",
-      "caption": "Ejercitador de dedos tension alta\n\nMAXUP Suplementos\n🛒 Mirá precios, stock y productos:\nhttps://maxupsuplementos.com.ar/"
+      "caption": "Bidon 1,5L Maxup\n\nMAXUP Suplementos\n🛒 Mirá precios, stock y productos:\nhttps://maxupsuplementos.com.ar/"
     },
     {
       "orden": 2,
       "tipo": "suplemento",
-      "titulo": "Colageno Sport X 330 Grs - Frutilla",
+      "titulo": "Glutamina 200G",
       "file": "generated/daily/current/02.jpg",
-      "caption": "Colageno Sport X 330 Grs - Frutilla\n\nMAXUP Suplementos\n🛒 Mirá precios, stock y productos:\nhttps://maxupsuplementos.com.ar/"
+      "caption": "Glutamina 200G\n\nMAXUP Suplementos\n🛒 Mirá precios, stock y productos:\nhttps://maxupsuplementos.com.ar/"
     },
     {
       "orden": 3,
       "tipo": "suplemento",
-      "titulo": "Platinum Whey Protein X 2 Lb Pote - Vainilla",
+      "titulo": "Citrato Magnesio X 500 Grs - Neutro",
       "file": "generated/daily/current/03.jpg",
-      "caption": "Platinum Whey Protein X 2 Lb Pote - Vainilla\n\nMAXUP Suplementos\n🛒 Mirá precios, stock y productos:\nhttps://maxupsuplementos.com.ar/"
+      "caption": "Citrato Magnesio X 500 Grs - Neutro\n\nMAXUP Suplementos\n🛒 Mirá precios, stock y productos:\nhttps://maxupsuplementos.com.ar/"
     },
     {
       "orden": 4,
       "tipo": "suplemento",
-      "titulo": "Energy Gel 42g - Limon",
+      "titulo": "Granola Proteica 400G - Frutos Rojos",
       "file": "generated/daily/current/04.jpg",
-      "caption": "Energy Gel 42g - Limon\n\nMAXUP Suplementos\n🛒 Mirá precios, stock y productos:\nhttps://maxupsuplementos.com.ar/"
+      "caption": "Granola Proteica 400G - Frutos Rojos\n\nMAXUP Suplementos\n🛒 Mirá precios, stock y productos:\nhttps://maxupsuplementos.com.ar/"
     },
     {
       "orden": 5,
       "tipo": "indumentaria",
-      "titulo": "ABIERTA Universal",
+      "titulo": "Set de Toallas 3 piezas",
       "file": "generated/daily/current/05.jpg",
-      "caption": "ABIERTA Universal\n\nMAXUP Suplementos\n🛒 Mirá precios, stock y productos:\nhttps://maxupsuplementos.com.ar/"
+      "caption": "Set de Toallas 3 piezas\n\nMAXUP Suplementos\n🛒 Mirá precios, stock y productos:\nhttps://maxupsuplementos.com.ar/"
     }
   ]
 }
