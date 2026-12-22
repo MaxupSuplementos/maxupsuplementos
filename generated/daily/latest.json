@@ -1,42 +1,42 @@
 {
-  "fecha": "2026-12-21",
-  "generado": "2026-12-21T21:49:53.742Z",
+  "fecha": "2026-12-22",
+  "generado": "2026-12-22T19:12:30.739Z",
   "cantidad": 5,
   "items": [
     {
       "orden": 1,
       "tipo": "suplemento",
-      "titulo": "Bidon 1,5L Maxup",
+      "titulo": "Omega 3 60Cap",
       "file": "generated/daily/current/01.jpg",
-      "caption": "Bidon 1,5L Maxup\n\nMAXUP Suplementos\n🛒 Mirá precios, stock y productos:\nhttps://maxupsuplementos.com.ar/"
+      "caption": "Omega 3 60Cap\n\nMAXUP Suplementos\n🛒 Mirá precios, stock y productos:\nhttps://maxupsuplementos.com.ar/"
     },
     {
       "orden": 2,
       "tipo": "suplemento",
-      "titulo": "Glutamina 200G",
+      "titulo": "Bolso T80 - Negro",
       "file": "generated/daily/current/02.jpg",
-      "caption": "Glutamina 200G\n\nMAXUP Suplementos\n🛒 Mirá precios, stock y productos:\nhttps://maxupsuplementos.com.ar/"
+      "caption": "Bolso T80 - Negro\n\nMAXUP Suplementos\n🛒 Mirá precios, stock y productos:\nhttps://maxupsuplementos.com.ar/"
     },
     {
       "orden": 3,
       "tipo": "suplemento",
-      "titulo": "Citrato Magnesio X 500 Grs - Neutro",
+      "titulo": "Bisglicinato de Magnesio 60Comp",
       "file": "generated/daily/current/03.jpg",
-      "caption": "Citrato Magnesio X 500 Grs - Neutro\n\nMAXUP Suplementos\n🛒 Mirá precios, stock y productos:\nhttps://maxupsuplementos.com.ar/"
+      "caption": "Bisglicinato de Magnesio 60Comp\n\nMAXUP Suplementos\n🛒 Mirá precios, stock y productos:\nhttps://maxupsuplementos.com.ar/"
     },
     {
       "orden": 4,
       "tipo": "suplemento",
-      "titulo": "Granola Proteica 400G - Frutos Rojos",
+      "titulo": "Everlast con compartimento",
       "file": "generated/daily/current/04.jpg",
-      "caption": "Granola Proteica 400G - Frutos Rojos\n\nMAXUP Suplementos\n🛒 Mirá precios, stock y productos:\nhttps://maxupsuplementos.com.ar/"
+      "caption": "Everlast con compartimento\n\nMAXUP Suplementos\n🛒 Mirá precios, stock y productos:\nhttps://maxupsuplementos.com.ar/"
     },
     {
       "orden": 5,
       "tipo": "indumentaria",
-      "titulo": "Set de Toallas 3 piezas",
+      "titulo": "Catsuit Corto Taza Blanca",
       "file": "generated/daily/current/05.jpg",
-      "caption": "Set de Toallas 3 piezas\n\nMAXUP Suplementos\n🛒 Mirá precios, stock y productos:\nhttps://maxupsuplementos.com.ar/"
+      "caption": "Catsuit Corto Taza Blanca\n\nMAXUP Suplementos\n🛒 Mirá precios, stock y productos:\nhttps://maxupsuplementos.com.ar/"
     }
   ]
 }
