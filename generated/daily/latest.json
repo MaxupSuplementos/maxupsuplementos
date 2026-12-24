@@ -1,42 +1,42 @@
 {
-  "fecha": "2026-12-23",
-  "generado": "2026-12-23T18:56:59.780Z",
+  "fecha": "2026-12-24",
+  "generado": "2026-12-24T18:40:41.093Z",
   "cantidad": 5,
   "items": [
     {
       "orden": 1,
       "tipo": "suplemento",
-      "titulo": "Mini Licuadora Portátil",
+      "titulo": "Barra Proteica 50Gr - Blanco",
       "file": "generated/daily/current/01.jpg",
-      "caption": "Mini Licuadora Portátil\n\nMAXUP Suplementos\n🛒 Mirá precios, stock y productos:\nhttps://maxupsuplementos.com.ar/"
+      "caption": "Barra Proteica 50Gr - Blanco\n\nMAXUP Suplementos\n🛒 Mirá precios, stock y productos:\nhttps://maxupsuplementos.com.ar/"
     },
     {
       "orden": 2,
       "tipo": "suplemento",
-      "titulo": "Codera de Compresion DRB",
+      "titulo": "Pelota fitball - diametro 85cm reforzada tsp",
       "file": "generated/daily/current/02.jpg",
-      "caption": "Codera de Compresion DRB\n\nMAXUP Suplementos\n🛒 Mirá precios, stock y productos:\nhttps://maxupsuplementos.com.ar/"
+      "caption": "Pelota fitball - diametro 85cm reforzada tsp\n\nMAXUP Suplementos\n🛒 Mirá precios, stock y productos:\nhttps://maxupsuplementos.com.ar/"
     },
     {
       "orden": 3,
       "tipo": "suplemento",
-      "titulo": "Whey Protein Truemade X 2,05 Lb - Cookies",
+      "titulo": "Star V8 Simple",
       "file": "generated/daily/current/03.jpg",
-      "caption": "Whey Protein Truemade X 2,05 Lb - Cookies\n\nMAXUP Suplementos\n🛒 Mirá precios, stock y productos:\nhttps://maxupsuplementos.com.ar/"
+      "caption": "Star V8 Simple\n\nMAXUP Suplementos\n🛒 Mirá precios, stock y productos:\nhttps://maxupsuplementos.com.ar/"
     },
     {
       "orden": 4,
       "tipo": "suplemento",
-      "titulo": "Cafeina Booster 30Serv",
+      "titulo": "Resveratrol 500 X 60 Caps.",
       "file": "generated/daily/current/04.jpg",
-      "caption": "Cafeina Booster 30Serv\n\nMAXUP Suplementos\n🛒 Mirá precios, stock y productos:\nhttps://maxupsuplementos.com.ar/"
+      "caption": "Resveratrol 500 X 60 Caps.\n\nMAXUP Suplementos\n🛒 Mirá precios, stock y productos:\nhttps://maxupsuplementos.com.ar/"
     },
     {
       "orden": 5,
       "tipo": "indumentaria",
-      "titulo": "CLASICA  Animal",
+      "titulo": "Conjunto",
       "file": "generated/daily/current/05.jpg",
-      "caption": "CLASICA  Animal\n\nMAXUP Suplementos\n🛒 Mirá precios, stock y productos:\nhttps://maxupsuplementos.com.ar/"
+      "caption": "Conjunto\n\nMAXUP Suplementos\n🛒 Mirá precios, stock y productos:\nhttps://maxupsuplementos.com.ar/"
     }
   ]
 }
