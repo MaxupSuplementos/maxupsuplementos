@@ -1,42 +1,42 @@
 {
-  "fecha": "2026-12-24",
-  "generado": "2026-12-24T19:39:23.937Z",
+  "fecha": "2026-12-25",
+  "generado": "2026-12-25T19:26:42.628Z",
   "cantidad": 5,
   "items": [
     {
       "orden": 1,
       "tipo": "suplemento",
-      "titulo": "Barra Proteica 50Gr - Blanco",
+      "titulo": "Protein Bar 46g - Chocolate",
       "file": "generated/daily/current/01.jpg",
-      "caption": "Barra Proteica 50Gr - Blanco\n\nMAXUP Suplementos\n🛒 Mirá precios, stock y productos:\nhttps://maxupsuplementos.com.ar/"
+      "caption": "Protein Bar 46g - Chocolate\n\nMAXUP Suplementos\n🛒 Mirá precios, stock y productos:\nhttps://maxupsuplementos.com.ar/"
     },
     {
       "orden": 2,
       "tipo": "suplemento",
-      "titulo": "Pelota fitball - diametro 85cm reforzada tsp",
+      "titulo": "Zma-B 120Cap",
       "file": "generated/daily/current/02.jpg",
-      "caption": "Pelota fitball - diametro 85cm reforzada tsp\n\nMAXUP Suplementos\n🛒 Mirá precios, stock y productos:\nhttps://maxupsuplementos.com.ar/"
+      "caption": "Zma-B 120Cap\n\nMAXUP Suplementos\n🛒 Mirá precios, stock y productos:\nhttps://maxupsuplementos.com.ar/"
     },
     {
       "orden": 3,
       "tipo": "suplemento",
-      "titulo": "Star V8 Simple",
+      "titulo": "Carnitina Liquida 500ml - Naranja",
       "file": "generated/daily/current/03.jpg",
-      "caption": "Star V8 Simple\n\nMAXUP Suplementos\n🛒 Mirá precios, stock y productos:\nhttps://maxupsuplementos.com.ar/"
+      "caption": "Carnitina Liquida 500ml - Naranja\n\nMAXUP Suplementos\n🛒 Mirá precios, stock y productos:\nhttps://maxupsuplementos.com.ar/"
     },
     {
       "orden": 4,
       "tipo": "suplemento",
-      "titulo": "Resveratrol 500 X 60 Caps.",
+      "titulo": "Creatina X 1Kg - Pote",
       "file": "generated/daily/current/04.jpg",
-      "caption": "Resveratrol 500 X 60 Caps.\n\nMAXUP Suplementos\n🛒 Mirá precios, stock y productos:\nhttps://maxupsuplementos.com.ar/"
+      "caption": "Creatina X 1Kg - Pote\n\nMAXUP Suplementos\n🛒 Mirá precios, stock y productos:\nhttps://maxupsuplementos.com.ar/"
     },
     {
       "orden": 5,
       "tipo": "indumentaria",
-      "titulo": "Conjunto",
+      "titulo": "Calza Batik detalle a una pierna",
       "file": "generated/daily/current/05.jpg",
-      "caption": "Conjunto\n\nMAXUP Suplementos\n🛒 Mirá precios, stock y productos:\nhttps://maxupsuplementos.com.ar/"
+      "caption": "Calza Batik detalle a una pierna\n\nMAXUP Suplementos\n🛒 Mirá precios, stock y productos:\nhttps://maxupsuplementos.com.ar/"
     }
   ]
 }
