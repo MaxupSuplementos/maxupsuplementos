@@ -1,42 +1,42 @@
 {
-  "fecha": "2026-12-25",
-  "generado": "2026-12-25T19:26:42.628Z",
+  "fecha": "2026-12-26",
+  "generado": "2026-12-26T17:38:19.858Z",
   "cantidad": 5,
   "items": [
     {
       "orden": 1,
       "tipo": "suplemento",
-      "titulo": "Protein Bar 46g - Chocolate",
+      "titulo": "Mancuernas recubiertas 1kg",
       "file": "generated/daily/current/01.jpg",
-      "caption": "Protein Bar 46g - Chocolate\n\nMAXUP Suplementos\n🛒 Mirá precios, stock y productos:\nhttps://maxupsuplementos.com.ar/"
+      "caption": "Mancuernas recubiertas 1kg\n\nMAXUP Suplementos\n🛒 Mirá precios, stock y productos:\nhttps://maxupsuplementos.com.ar/"
     },
     {
       "orden": 2,
       "tipo": "suplemento",
-      "titulo": "Zma-B 120Cap",
+      "titulo": "Barra Proteica 50Gr - Blanco con Frutilla",
       "file": "generated/daily/current/02.jpg",
-      "caption": "Zma-B 120Cap\n\nMAXUP Suplementos\n🛒 Mirá precios, stock y productos:\nhttps://maxupsuplementos.com.ar/"
+      "caption": "Barra Proteica 50Gr - Blanco con Frutilla\n\nMAXUP Suplementos\n🛒 Mirá precios, stock y productos:\nhttps://maxupsuplementos.com.ar/"
     },
     {
       "orden": 3,
       "tipo": "suplemento",
-      "titulo": "Carnitina Liquida 500ml - Naranja",
+      "titulo": "NAD+ Resveratrol x30cap",
       "file": "generated/daily/current/03.jpg",
-      "caption": "Carnitina Liquida 500ml - Naranja\n\nMAXUP Suplementos\n🛒 Mirá precios, stock y productos:\nhttps://maxupsuplementos.com.ar/"
+      "caption": "NAD+ Resveratrol x30cap\n\nMAXUP Suplementos\n🛒 Mirá precios, stock y productos:\nhttps://maxupsuplementos.com.ar/"
     },
     {
       "orden": 4,
       "tipo": "suplemento",
-      "titulo": "Creatina X 1Kg - Pote",
+      "titulo": "Energy Gel 42g - Limon",
       "file": "generated/daily/current/04.jpg",
-      "caption": "Creatina X 1Kg - Pote\n\nMAXUP Suplementos\n🛒 Mirá precios, stock y productos:\nhttps://maxupsuplementos.com.ar/"
+      "caption": "Energy Gel 42g - Limon\n\nMAXUP Suplementos\n🛒 Mirá precios, stock y productos:\nhttps://maxupsuplementos.com.ar/"
     },
     {
       "orden": 5,
       "tipo": "indumentaria",
-      "titulo": "Calza Batik detalle a una pierna",
+      "titulo": "Short Total Black Lycra",
       "file": "generated/daily/current/05.jpg",
-      "caption": "Calza Batik detalle a una pierna\n\nMAXUP Suplementos\n🛒 Mirá precios, stock y productos:\nhttps://maxupsuplementos.com.ar/"
+      "caption": "Short Total Black Lycra\n\nMAXUP Suplementos\n🛒 Mirá precios, stock y productos:\nhttps://maxupsuplementos.com.ar/"
     }
   ]
 }
