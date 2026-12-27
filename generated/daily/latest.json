@@ -1,42 +1,42 @@
 {
-  "fecha": "2026-12-26",
-  "generado": "2026-12-26T18:19:33.391Z",
+  "fecha": "2026-12-27",
+  "generado": "2026-12-27T17:59:49.716Z",
   "cantidad": 5,
   "items": [
     {
       "orden": 1,
       "tipo": "suplemento",
-      "titulo": "Mancuernas recubiertas 1kg",
+      "titulo": "Creatina X 300 Grs - Doypack - Frutos Rojos",
       "file": "generated/daily/current/01.jpg",
-      "caption": "Mancuernas recubiertas 1kg\n\nMAXUP Suplementos\n🛒 Mirá precios, stock y productos:\nhttps://maxupsuplementos.com.ar/"
+      "caption": "Creatina X 300 Grs - Doypack - Frutos Rojos\n\nMAXUP Suplementos\n🛒 Mirá precios, stock y productos:\nhttps://maxupsuplementos.com.ar/"
     },
     {
       "orden": 2,
       "tipo": "suplemento",
-      "titulo": "Barra Proteica 50Gr - Blanco con Frutilla",
+      "titulo": "Protein Bar 46g - Chocolate",
       "file": "generated/daily/current/02.jpg",
-      "caption": "Barra Proteica 50Gr - Blanco con Frutilla\n\nMAXUP Suplementos\n🛒 Mirá precios, stock y productos:\nhttps://maxupsuplementos.com.ar/"
+      "caption": "Protein Bar 46g - Chocolate\n\nMAXUP Suplementos\n🛒 Mirá precios, stock y productos:\nhttps://maxupsuplementos.com.ar/"
     },
     {
       "orden": 3,
       "tipo": "suplemento",
-      "titulo": "NAD+ Resveratrol x30cap",
+      "titulo": "Mancuernas recubiertas 1kg",
       "file": "generated/daily/current/03.jpg",
-      "caption": "NAD+ Resveratrol x30cap\n\nMAXUP Suplementos\n🛒 Mirá precios, stock y productos:\nhttps://maxupsuplementos.com.ar/"
+      "caption": "Mancuernas recubiertas 1kg\n\nMAXUP Suplementos\n🛒 Mirá precios, stock y productos:\nhttps://maxupsuplementos.com.ar/"
     },
     {
       "orden": 4,
       "tipo": "suplemento",
-      "titulo": "Energy Gel 42g - Limon",
+      "titulo": "Ultra Mass X 1,5 Kgs - Vainilla",
       "file": "generated/daily/current/04.jpg",
-      "caption": "Energy Gel 42g - Limon\n\nMAXUP Suplementos\n🛒 Mirá precios, stock y productos:\nhttps://maxupsuplementos.com.ar/"
+      "caption": "Ultra Mass X 1,5 Kgs - Vainilla\n\nMAXUP Suplementos\n🛒 Mirá precios, stock y productos:\nhttps://maxupsuplementos.com.ar/"
     },
     {
       "orden": 5,
       "tipo": "indumentaria",
-      "titulo": "Short Total Black Lycra",
+      "titulo": "MUSCULOSA SPORT Electric",
       "file": "generated/daily/current/05.jpg",
-      "caption": "Short Total Black Lycra\n\nMAXUP Suplementos\n🛒 Mirá precios, stock y productos:\nhttps://maxupsuplementos.com.ar/"
+      "caption": "MUSCULOSA SPORT Electric\n\nMAXUP Suplementos\n🛒 Mirá precios, stock y productos:\nhttps://maxupsuplementos.com.ar/"
     }
   ]
 }
