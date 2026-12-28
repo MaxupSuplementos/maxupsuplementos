@@ -1,42 +1,42 @@
 {
-  "fecha": "2026-12-27",
-  "generado": "2026-12-27T18:34:34.313Z",
+  "fecha": "2026-12-28",
+  "generado": "2026-12-28T22:19:53.933Z",
   "cantidad": 5,
   "items": [
     {
       "orden": 1,
       "tipo": "suplemento",
-      "titulo": "Creatina X 300 Grs - Doypack - Frutos Rojos",
+      "titulo": "Muñequera simbra 12cm - Fucsia",
       "file": "generated/daily/current/01.jpg",
-      "caption": "Creatina X 300 Grs - Doypack - Frutos Rojos\n\nMAXUP Suplementos\n🛒 Mirá precios, stock y productos:\nhttps://maxupsuplementos.com.ar/"
+      "caption": "Muñequera simbra 12cm - Fucsia\n\nMAXUP Suplementos\n🛒 Mirá precios, stock y productos:\nhttps://maxupsuplementos.com.ar/"
     },
     {
       "orden": 2,
       "tipo": "suplemento",
-      "titulo": "Protein Bar 46g - Chocolate",
+      "titulo": "Creatina 300Gr",
       "file": "generated/daily/current/02.jpg",
-      "caption": "Protein Bar 46g - Chocolate\n\nMAXUP Suplementos\n🛒 Mirá precios, stock y productos:\nhttps://maxupsuplementos.com.ar/"
+      "caption": "Creatina 300Gr\n\nMAXUP Suplementos\n🛒 Mirá precios, stock y productos:\nhttps://maxupsuplementos.com.ar/"
     },
     {
       "orden": 3,
       "tipo": "suplemento",
-      "titulo": "Mancuernas recubiertas 1kg",
+      "titulo": "Vitamina C (Acido Ascorbico)",
       "file": "generated/daily/current/03.jpg",
-      "caption": "Mancuernas recubiertas 1kg\n\nMAXUP Suplementos\n🛒 Mirá precios, stock y productos:\nhttps://maxupsuplementos.com.ar/"
+      "caption": "Vitamina C (Acido Ascorbico)\n\nMAXUP Suplementos\n🛒 Mirá precios, stock y productos:\nhttps://maxupsuplementos.com.ar/"
     },
     {
       "orden": 4,
       "tipo": "suplemento",
-      "titulo": "Ultra Mass X 1,5 Kgs - Vainilla",
+      "titulo": "Thermo Fuel Max",
       "file": "generated/daily/current/04.jpg",
-      "caption": "Ultra Mass X 1,5 Kgs - Vainilla\n\nMAXUP Suplementos\n🛒 Mirá precios, stock y productos:\nhttps://maxupsuplementos.com.ar/"
+      "caption": "Thermo Fuel Max\n\nMAXUP Suplementos\n🛒 Mirá precios, stock y productos:\nhttps://maxupsuplementos.com.ar/"
     },
     {
       "orden": 5,
       "tipo": "indumentaria",
-      "titulo": "MUSCULOSA SPORT Electric",
+      "titulo": "COMPRESION CORTA  Animal",
       "file": "generated/daily/current/05.jpg",
-      "caption": "MUSCULOSA SPORT Electric\n\nMAXUP Suplementos\n🛒 Mirá precios, stock y productos:\nhttps://maxupsuplementos.com.ar/"
+      "caption": "COMPRESION CORTA  Animal\n\nMAXUP Suplementos\n🛒 Mirá precios, stock y productos:\nhttps://maxupsuplementos.com.ar/"
     }
   ]
 }
