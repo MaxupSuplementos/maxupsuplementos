@@ -1,42 +1,42 @@
 {
-  "fecha": "2026-12-28",
-  "generado": "2026-12-28T23:30:11.034Z",
+  "fecha": "2026-12-29",
+  "generado": "2026-12-29T19:52:50.870Z",
   "cantidad": 5,
   "items": [
     {
       "orden": 1,
       "tipo": "suplemento",
-      "titulo": "Muñequera simbra 12cm - Fucsia",
+      "titulo": "XT Gold Protein 1015g - Chocolate",
       "file": "generated/daily/current/01.jpg",
-      "caption": "Muñequera simbra 12cm - Fucsia\n\nMAXUP Suplementos\n🛒 Mirá precios, stock y productos:\nhttps://maxupsuplementos.com.ar/"
+      "caption": "XT Gold Protein 1015g - Chocolate\n\nMAXUP Suplementos\n🛒 Mirá precios, stock y productos:\nhttps://maxupsuplementos.com.ar/"
     },
     {
       "orden": 2,
       "tipo": "suplemento",
-      "titulo": "Creatina 300Gr",
+      "titulo": "Rodillera de Compresion DRB",
       "file": "generated/daily/current/02.jpg",
-      "caption": "Creatina 300Gr\n\nMAXUP Suplementos\n🛒 Mirá precios, stock y productos:\nhttps://maxupsuplementos.com.ar/"
+      "caption": "Rodillera de Compresion DRB\n\nMAXUP Suplementos\n🛒 Mirá precios, stock y productos:\nhttps://maxupsuplementos.com.ar/"
     },
     {
       "orden": 3,
       "tipo": "suplemento",
-      "titulo": "Vitamina C (Acido Ascorbico)",
+      "titulo": "Hydroxy Max Black x120 tabs 200mg cafeina",
       "file": "generated/daily/current/03.jpg",
-      "caption": "Vitamina C (Acido Ascorbico)\n\nMAXUP Suplementos\n🛒 Mirá precios, stock y productos:\nhttps://maxupsuplementos.com.ar/"
+      "caption": "Hydroxy Max Black x120 tabs 200mg cafeina\n\nMAXUP Suplementos\n🛒 Mirá precios, stock y productos:\nhttps://maxupsuplementos.com.ar/"
     },
     {
       "orden": 4,
       "tipo": "suplemento",
-      "titulo": "Thermo Fuel Max",
+      "titulo": "Omega 3 - Fish Oil X30Cap",
       "file": "generated/daily/current/04.jpg",
-      "caption": "Thermo Fuel Max\n\nMAXUP Suplementos\n🛒 Mirá precios, stock y productos:\nhttps://maxupsuplementos.com.ar/"
+      "caption": "Omega 3 - Fish Oil X30Cap\n\nMAXUP Suplementos\n🛒 Mirá precios, stock y productos:\nhttps://maxupsuplementos.com.ar/"
     },
     {
       "orden": 5,
       "tipo": "indumentaria",
-      "titulo": "COMPRESION CORTA  Animal",
+      "titulo": "Short Linea Blanca",
       "file": "generated/daily/current/05.jpg",
-      "caption": "COMPRESION CORTA  Animal\n\nMAXUP Suplementos\n🛒 Mirá precios, stock y productos:\nhttps://maxupsuplementos.com.ar/"
+      "caption": "Short Linea Blanca\n\nMAXUP Suplementos\n🛒 Mirá precios, stock y productos:\nhttps://maxupsuplementos.com.ar/"
     }
   ]
 }
