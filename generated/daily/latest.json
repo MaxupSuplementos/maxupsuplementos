@@ -1,42 +1,42 @@
 {
-  "fecha": "2026-12-29",
-  "generado": "2026-12-29T20:56:58.444Z",
+  "fecha": "2026-12-30",
+  "generado": "2026-12-30T23:40:56.820Z",
   "cantidad": 5,
   "items": [
     {
       "orden": 1,
       "tipo": "suplemento",
-      "titulo": "XT Gold Protein 1015g - Chocolate",
+      "titulo": "Kit 5 bandas circulares tipo cinta latex c/funda",
       "file": "generated/daily/current/01.jpg",
-      "caption": "XT Gold Protein 1015g - Chocolate\n\nMAXUP Suplementos\n🛒 Mirá precios, stock y productos:\nhttps://maxupsuplementos.com.ar/"
+      "caption": "Kit 5 bandas circulares tipo cinta latex c/funda\n\nMAXUP Suplementos\n🛒 Mirá precios, stock y productos:\nhttps://maxupsuplementos.com.ar/"
     },
     {
       "orden": 2,
       "tipo": "suplemento",
-      "titulo": "Rodillera de Compresion DRB",
+      "titulo": "Creatina X 300 Grs - Doypack - Frutos Rojos",
       "file": "generated/daily/current/02.jpg",
-      "caption": "Rodillera de Compresion DRB\n\nMAXUP Suplementos\n🛒 Mirá precios, stock y productos:\nhttps://maxupsuplementos.com.ar/"
+      "caption": "Creatina X 300 Grs - Doypack - Frutos Rojos\n\nMAXUP Suplementos\n🛒 Mirá precios, stock y productos:\nhttps://maxupsuplementos.com.ar/"
     },
     {
       "orden": 3,
       "tipo": "suplemento",
-      "titulo": "Hydroxy Max Black x120 tabs 200mg cafeina",
+      "titulo": "N.O Gold Oxido Nitrico X 195G",
       "file": "generated/daily/current/03.jpg",
-      "caption": "Hydroxy Max Black x120 tabs 200mg cafeina\n\nMAXUP Suplementos\n🛒 Mirá precios, stock y productos:\nhttps://maxupsuplementos.com.ar/"
+      "caption": "N.O Gold Oxido Nitrico X 195G\n\nMAXUP Suplementos\n🛒 Mirá precios, stock y productos:\nhttps://maxupsuplementos.com.ar/"
     },
     {
       "orden": 4,
       "tipo": "suplemento",
-      "titulo": "Omega 3 - Fish Oil X30Cap",
+      "titulo": "Whey Protein Doypack  2 Lb - Chocolate",
       "file": "generated/daily/current/04.jpg",
-      "caption": "Omega 3 - Fish Oil X30Cap\n\nMAXUP Suplementos\n🛒 Mirá precios, stock y productos:\nhttps://maxupsuplementos.com.ar/"
+      "caption": "Whey Protein Doypack  2 Lb - Chocolate\n\nMAXUP Suplementos\n🛒 Mirá precios, stock y productos:\nhttps://maxupsuplementos.com.ar/"
     },
     {
       "orden": 5,
       "tipo": "indumentaria",
-      "titulo": "Short Linea Blanca",
+      "titulo": "Calza Larga Suplex",
       "file": "generated/daily/current/05.jpg",
-      "caption": "Short Linea Blanca\n\nMAXUP Suplementos\n🛒 Mirá precios, stock y productos:\nhttps://maxupsuplementos.com.ar/"
+      "caption": "Calza Larga Suplex\n\nMAXUP Suplementos\n🛒 Mirá precios, stock y productos:\nhttps://maxupsuplementos.com.ar/"
     }
   ]
 }
