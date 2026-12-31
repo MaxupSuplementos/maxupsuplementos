@@ -1,42 +1,42 @@
 {
-  "fecha": "2026-12-30",
-  "generado": "2026-12-30T23:40:56.820Z",
+  "fecha": "2026-12-31",
+  "generado": "2026-12-31T19:46:19.016Z",
   "cantidad": 5,
   "items": [
     {
       "orden": 1,
       "tipo": "suplemento",
-      "titulo": "Kit 5 bandas circulares tipo cinta latex c/funda",
+      "titulo": "Hydroplus Endurance X700G - Blue Razz",
       "file": "generated/daily/current/01.jpg",
-      "caption": "Kit 5 bandas circulares tipo cinta latex c/funda\n\nMAXUP Suplementos\n🛒 Mirá precios, stock y productos:\nhttps://maxupsuplementos.com.ar/"
+      "caption": "Hydroplus Endurance X700G - Blue Razz\n\nMAXUP Suplementos\n🛒 Mirá precios, stock y productos:\nhttps://maxupsuplementos.com.ar/"
     },
     {
       "orden": 2,
       "tipo": "suplemento",
-      "titulo": "Creatina X 300 Grs - Doypack - Frutos Rojos",
+      "titulo": "Enaccion Multivitaminico 30Cap",
       "file": "generated/daily/current/02.jpg",
-      "caption": "Creatina X 300 Grs - Doypack - Frutos Rojos\n\nMAXUP Suplementos\n🛒 Mirá precios, stock y productos:\nhttps://maxupsuplementos.com.ar/"
+      "caption": "Enaccion Multivitaminico 30Cap\n\nMAXUP Suplementos\n🛒 Mirá precios, stock y productos:\nhttps://maxupsuplementos.com.ar/"
     },
     {
       "orden": 3,
       "tipo": "suplemento",
-      "titulo": "N.O Gold Oxido Nitrico X 195G",
+      "titulo": "Ejercitador de dedos tension alta",
       "file": "generated/daily/current/03.jpg",
-      "caption": "N.O Gold Oxido Nitrico X 195G\n\nMAXUP Suplementos\n🛒 Mirá precios, stock y productos:\nhttps://maxupsuplementos.com.ar/"
+      "caption": "Ejercitador de dedos tension alta\n\nMAXUP Suplementos\n🛒 Mirá precios, stock y productos:\nhttps://maxupsuplementos.com.ar/"
     },
     {
       "orden": 4,
       "tipo": "suplemento",
-      "titulo": "Whey Protein Doypack  2 Lb - Chocolate",
+      "titulo": "Tope Barra Olimpica",
       "file": "generated/daily/current/04.jpg",
-      "caption": "Whey Protein Doypack  2 Lb - Chocolate\n\nMAXUP Suplementos\n🛒 Mirá precios, stock y productos:\nhttps://maxupsuplementos.com.ar/"
+      "caption": "Tope Barra Olimpica\n\nMAXUP Suplementos\n🛒 Mirá precios, stock y productos:\nhttps://maxupsuplementos.com.ar/"
     },
     {
       "orden": 5,
       "tipo": "indumentaria",
-      "titulo": "Calza Larga Suplex",
+      "titulo": "Conjunto Largo Liso",
       "file": "generated/daily/current/05.jpg",
-      "caption": "Calza Larga Suplex\n\nMAXUP Suplementos\n🛒 Mirá precios, stock y productos:\nhttps://maxupsuplementos.com.ar/"
+      "caption": "Conjunto Largo Liso\n\nMAXUP Suplementos\n🛒 Mirá precios, stock y productos:\nhttps://maxupsuplementos.com.ar/"
     }
   ]
 }
