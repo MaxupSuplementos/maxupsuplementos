@@ -1,42 +1,42 @@
 {
-  "fecha": "2026-12-31",
-  "generado": "2026-12-31T20:40:30.180Z",
+  "fecha": "2027-01-01",
+  "generado": "2027-01-01T19:45:17.478Z",
   "cantidad": 5,
   "items": [
     {
       "orden": 1,
       "tipo": "suplemento",
-      "titulo": "Hydroplus Endurance X700G - Blue Razz",
+      "titulo": "Nad Gold x30caps",
       "file": "generated/daily/current/01.jpg",
-      "caption": "Hydroplus Endurance X700G - Blue Razz\n\nMAXUP Suplementos\n🛒 Mirá precios, stock y productos:\nhttps://maxupsuplementos.com.ar/"
+      "caption": "Nad Gold x30caps\n\nMAXUP Suplementos\n🛒 Mirá precios, stock y productos:\nhttps://maxupsuplementos.com.ar/"
     },
     {
       "orden": 2,
       "tipo": "suplemento",
-      "titulo": "Enaccion Multivitaminico 30Cap",
+      "titulo": "Platinum Whey Protein X 2 Lb Pote - Chocolate",
       "file": "generated/daily/current/02.jpg",
-      "caption": "Enaccion Multivitaminico 30Cap\n\nMAXUP Suplementos\n🛒 Mirá precios, stock y productos:\nhttps://maxupsuplementos.com.ar/"
+      "caption": "Platinum Whey Protein X 2 Lb Pote - Chocolate\n\nMAXUP Suplementos\n🛒 Mirá precios, stock y productos:\nhttps://maxupsuplementos.com.ar/"
     },
     {
       "orden": 3,
       "tipo": "suplemento",
-      "titulo": "Ejercitador de dedos tension alta",
+      "titulo": "Scoop 5Gr Maxup",
       "file": "generated/daily/current/03.jpg",
-      "caption": "Ejercitador de dedos tension alta\n\nMAXUP Suplementos\n🛒 Mirá precios, stock y productos:\nhttps://maxupsuplementos.com.ar/"
+      "caption": "Scoop 5Gr Maxup\n\nMAXUP Suplementos\n🛒 Mirá precios, stock y productos:\nhttps://maxupsuplementos.com.ar/"
     },
     {
       "orden": 4,
       "tipo": "suplemento",
-      "titulo": "Tope Barra Olimpica",
+      "titulo": "Universal Simple",
       "file": "generated/daily/current/04.jpg",
-      "caption": "Tope Barra Olimpica\n\nMAXUP Suplementos\n🛒 Mirá precios, stock y productos:\nhttps://maxupsuplementos.com.ar/"
+      "caption": "Universal Simple\n\nMAXUP Suplementos\n🛒 Mirá precios, stock y productos:\nhttps://maxupsuplementos.com.ar/"
     },
     {
       "orden": 5,
       "tipo": "indumentaria",
-      "titulo": "Conjunto Largo Liso",
+      "titulo": "Conjunto Corto Morly",
       "file": "generated/daily/current/05.jpg",
-      "caption": "Conjunto Largo Liso\n\nMAXUP Suplementos\n🛒 Mirá precios, stock y productos:\nhttps://maxupsuplementos.com.ar/"
+      "caption": "Conjunto Corto Morly\n\nMAXUP Suplementos\n🛒 Mirá precios, stock y productos:\nhttps://maxupsuplementos.com.ar/"
     }
   ]
 }
